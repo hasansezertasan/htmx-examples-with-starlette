@@ -1,43 +1,48 @@
-[tool.poetry]
+[project]
 name = "htmx-examples-with-starlette"
 version = "0.1.0"
 description = "HTMX examples from the official website implemented using Starlette."
-authors = ["Hasan Sezer Taşan <hasansezertasan@gmail.com>"]
-license = "MIT"
 readme = "README.md"
-maintainers = ["Hasan Sezer Taşan <hasansezertasan@gmail.com>"]
-package-mode = false
+authors = [
+    {name = "Hasan Sezer Taşan", email = "hasansezertasan@gmail.com"},
+]
+maintainers = [
+    {name = "Hasan Sezer Taşan", email = "hasansezertasan@gmail.com"},
+]
+license = {text = "MIT"}
+requires-python = ">=3.13"
+dependencies = [
+    "uvicorn==0.30.1",
+    "starlette[full]==0.37.2",
+    "wtforms<4.0.0,>=3.1.2",
+    "starlette-wtf<1.0.0,>=0.4.5",
+    "asgi-htmx<1.0.0,>=0.1.0",
+    "jinja-partials==0.2.1",
+]
 
+[dependency-groups]
+test = [
+    "pytest<9.0.0,>=8.1.1",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.8, <4.0"
-asgi-htmx = "^0.1.0"
-starlette = {extras = ["full"], version = "0.37.2"}
-jinja-partials = "0.2.1"
-
-[tool.poetry.group.dev.dependencies]
-djlint = "^1.34.1"
-ruff = "^0.5.0"
-codespell = "^2.3.0"
-pre-commit = ">=2.20.0, <4.0.0"
-
-[tool.poetry.group.test.dependencies]
-pytest = "^8.1.1"
 
 [tool.ruff]
 show-fixes = true
 fix = true
 
+
 [tool.ruff.lint]
 # Run `ruff linter` command to see all available linters and their descriptions
 extend-select = [
   "CPY", # flake8-copyright
-  "D",
+  "D", # pydocstyle
+  "I", # isort
 ]
 ignore = [
   "F401", # `unused-import`
 ]
 preview = true
+
 
 [tool.ruff.lint.flake8-copyright]
 author = "Hasan Sezer Taşan <hasansezertasan@gmail.com>"
@@ -45,16 +50,20 @@ author = "Hasan Sezer Taşan <hasansezertasan@gmail.com>"
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
 [tool.ruff.format]
 docstring-code-format = true
+
+[tool.mypy]
+disallow_untyped_defs = true
+ignore_missing_imports = true
+strict = true
+pretty = true
 
 [tool.djlint]
 profile = "jinja"
 format_css = true
 format_js = true
 extension = ".html"
-
-[tool.codespell]
-skip = 'node_modules,./app/static/vendor,poetry.lock'
-ignore-words-list = "statics"
-count = true

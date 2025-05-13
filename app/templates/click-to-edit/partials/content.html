@@ -1,0 +1,31 @@
+<form hx-target="this" hx-swap="outerHTML">
+    <fieldset>
+        <label for="first_name">
+            First name
+            <input type="text"
+                   name="first_name"
+                   placeholder="First name"
+                   value="{{ data.first_name }}"
+                   disabled />
+        </label>
+        <label for="last_name">
+            Last name
+            <input type="text"
+                   name="last_name"
+                   placeholder="Last name"
+                   value="{{ data.last_name }}"
+                   disabled />
+        </label>
+        <label for="email">
+            Email Address
+            <input type="email"
+                   name="email"
+                   placeholder="Email"
+                   value="{{ data.email }}"
+                   disabled />
+        </label>
+    </fieldset>
+    <input hx-get="{{ url_for("click-to-edit:edit", id=0) }}"
+           type="button"
+           value="Click to Edit" />
+</form>

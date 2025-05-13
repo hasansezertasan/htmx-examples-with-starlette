@@ -1,0 +1,5 @@
+<article hx-get="{{ url_for("hx-swap-outer-html:content") }}"
+         hx-trigger="click"
+         hx-swap="outerHTML">
+    <span>Random Number: {{ random_number }}</span>
+</article>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Inline Validation</title>
+    <style>
+        .htmx-indicator {
+            display: none;
+        }
+
+        .htmx-request .htmx-indicator {
+            display: inline;
+        }
+
+        .htmx-request.htmx-indicator {
+            display: inline;
+        }
+    </style>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>Inline Validation</h2>
+            <p>Inline Validation</p>
+        </hgroup>
+        <form hx-post="{{ url_for("inline-validation:contact") }}"
+              onclick="event.preventDefault();">
+            <fieldset>
+                <div hx-target="this" hx-swap="outerHTML">
+                    <label for="email">
+                        Email Address
+                        <input hx-post="{{ url_for("inline-validation:email") }}"
+                               hx-indicator="#ind"
+                               type="email"
+                               name="email"
+                               placeholder="Email" />
+                        <img src="{{ static.get_url(path="img/bars.svg") }}" class="htmx-indicator" id="ind">
+                    </label>
+                </div>
+                <label for="first_name">
+                    First name
+                    <input type="text" name="first_name" placeholder="First name" />
+                </label>
+                <label for="last_name">
+                    Last name
+                    <input type="text" name="last_name" placeholder="Last name" />
+                </label>
+            </fieldset>
+            <input type="submit" value="Submit" />
+        </form>
+    </section>
+{% endblock content %}

@@ -1,0 +1,9 @@
+{# Dynamic `url_for` method that can/should with both Flask and Starlette. #}
+{% macro get_url(path, version="0.1.0") -%}
+    {% set framework = "starlette" %}
+    {% if framework == 'flask' -%}
+        {{ url_for('static', filename=path, version=version) }}
+    {%- else -%}
+        {{ url_for('static', path=path) }}
+    {%- endif %}
+{% endmacro %}

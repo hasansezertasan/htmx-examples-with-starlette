@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Modal - PicoCSS</title>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>Modal - PicoCSS</h2>
+            <p>Modal - PicoCSS</p>
+        </hgroup>
+        <button hx-get="{{ url_for("modal-picocss:modal") }}"
+                hx-target="#modal"
+                hx-trigger="click"
+                onclick="modal.showModal()">Open Modal</button>
+    </section>
+    <dialog id="modal">
+    </dialog>
+{% endblock content %}

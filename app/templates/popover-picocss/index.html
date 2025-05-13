@@ -1,0 +1,22 @@
+{#
+- Checkout:
+    - [Popover API lands in Baseline  |  Blog  |  web.dev](https://web.dev/blog/popover-api)
+    - [Introducing the popover API  |  Blog  |  Chrome for Developers](https://developer.chrome.com/blog/introducing-popover-api)
+#}
+{% extends "base.html" %}
+{% block head %}
+    <title>Popover - PicoCSS</title>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>Popover - PicoCSS</h2>
+            <p>Popover - PicoCSS</p>
+        </hgroup>
+        <button hx-get="{{ url_for("popover-picocss:popover") }}"
+                hx-target="#popover"
+                hx-trigger="click"
+                popovertarget="popover">Open Popover</button>
+    </section>
+    <div popover id="popover"></div>
+{% endblock content %}

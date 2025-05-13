@@ -1,0 +1,21 @@
+[tools]
+npm = "latest"
+actionlint = "1.7.7"
+markdownlint-cli2 = "0.17.2"
+"pipx:mypy" = "latest"
+"pipx:vulture" = "2.14"
+"pipx:ruff" = "latest"
+"pipx:djlint" = "latest"
+pre-commit = "4.2.0"
+ruff = "0.11.8"
+shellcheck = "0.10.0"
+taplo = "0.9.3"
+typos = "1.32.0"
+uv = "0.7.2"
+xc = "0.8.5"
+yamlfmt = "0.16.0"
+yamllint = "1.37.1"
+rust = "latest"
+
+[tasks.docker]
+run = "docker run --pull=always -it --rm --entrypoint bash jdxcode/mise:latest"
