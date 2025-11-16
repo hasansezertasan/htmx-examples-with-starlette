@@ -8,13 +8,13 @@
     "url": "https://github.com/hasansezertasan"
   },
   "dependencies": {
-    "@picocss/pico": "2.0.6",
-    "htmx.org": "1.9.12",
+    "@picocss/pico": "2.1.1",
+    "htmx.org": "2.0.6",
     "hx-take": "0.3.1",
-    "hyperscript.org": "0.9.12",
-    "sortablejs": "1.15.2",
-    "sweetalert2": "^11.11.1",
-    "tabsy-css": "^1.0.0",
-    "uikit": "3.21.5"
+    "hyperscript.org": "0.9.14",
+    "sortablejs": "1.15.6",
+    "sweetalert2": "^11.22.2",
+    "tabsy-css": "^1.0.1",
+    "uikit": "3.23.11"
   }
 }
