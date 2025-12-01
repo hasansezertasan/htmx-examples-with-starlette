@@ -12,8 +12,8 @@ maintainers = [
 license = {text = "MIT"}
 requires-python = ">=3.13"
 dependencies = [
-    "uvicorn==0.34.3",
-    "starlette[full]==0.47.0",
+    "uvicorn==0.38.0",
+    "starlette[full]==0.50.0",
     "wtforms<4.0.0,>=3.1.2",
     "starlette-wtf<1.0.0,>=0.4.5",
     "asgi-htmx<1.0.0,>=0.1.0",
@@ -22,7 +22,7 @@ dependencies = [
 
 [dependency-groups]
 test = [
-    "pytest<9.0.0,>=8.1.1",
+    "pytest>=8.1.1,<10.0.0",
 ]
 
 
