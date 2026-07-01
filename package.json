@@ -11,10 +11,10 @@
     "@picocss/pico": "2.1.1",
     "htmx.org": "2.0.10",
     "hx-take": "0.3.1",
-    "hyperscript.org": "0.9.91",
+    "hyperscript.org": "0.9.93",
     "sortablejs": "1.15.7",
     "sweetalert2": "^11.26.25",
     "tabsy-css": "^1.0.1",
-    "uikit": "3.25.17"
+    "uikit": "3.25.19"
   }
 }
