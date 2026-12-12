@@ -45,6 +45,7 @@ async def index(request: HtmxRequest) -> HTMLResponse:
 async def contacts(request: HtmxRequest) -> HTMLResponse:
     """Returns a template response with the contact data."""
     return templates.TemplateResponse(
+        request,
         "edit-row/index.html",
         {"request": request, "items": items},
     )
@@ -62,6 +63,7 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
             data = items[idx]
             break
     return templates.TemplateResponse(
+        request,
         "edit-row/partials/content.html",
         {"request": request, "item": data},
     )
@@ -75,6 +77,7 @@ async def edit(request: Request) -> HTMLResponse:
             data = item
             break
     return templates.TemplateResponse(
+        request,
         "edit-row/partials/form.html",
         {"request": request, "item": data},
     )

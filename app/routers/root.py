@@ -11,7 +11,7 @@ from app.templates import templates
 
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
-    return templates.TemplateResponse("root/index.html", {"request": request})
+    return templates.TemplateResponse(request, "root/index.html", {"request": request})
 
 
 router = Router(

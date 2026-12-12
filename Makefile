@@ -87,4 +87,4 @@ clean-cache-files:
 
 .PHONY: run
 run:
-	uvicorn main:app --port 8000 --reload
+	uvicorn app.main:app --port 8000 --reload

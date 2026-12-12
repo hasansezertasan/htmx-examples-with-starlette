@@ -44,6 +44,7 @@ async def contacts(request: HtmxRequest) -> HTMLResponse:
         del items[id]
         return Response(status_code=200)
     return templates.TemplateResponse(
+        request,
         "delete-row/index.html",
         {"request": request, "items": items},
     )

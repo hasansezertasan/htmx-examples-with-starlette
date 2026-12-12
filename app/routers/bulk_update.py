@@ -32,14 +32,15 @@ async def users(request: HtmxRequest) -> HTMLResponse:
             else:
                 data[key]["status"] = "inactive"
         return templates.TemplateResponse(
+            request,
             "bulk-update/partials/message.html",
             {
                 "request": request,
-                "message": f"Activated {len(activated)} and deactivated {len(data)-len(activated)} users",
+                "message": f"Activated {len(activated)} and deactivated {len(data) - len(activated)} users",
             },
         )
     return templates.TemplateResponse(
-        "bulk-update/index.html", {"request": request, "data": data}
+        request, "bulk-update/index.html", {"request": request, "data": data}
     )
 
 

@@ -15,14 +15,16 @@ from app.templates import templates
 
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
-    return templates.TemplateResponse("lazy-load/index.html", {"request": request})
+    return templates.TemplateResponse(
+        request, "lazy-load/index.html", {"request": request}
+    )
 
 
 async def graph(request: Request) -> HTMLResponse:
     """Returns the index page."""
     time.sleep(random.randint(1, 3))
     return templates.TemplateResponse(
-        "lazy-load/partials/content.html", {"request": request}
+        request, "lazy-load/partials/content.html", {"request": request}
     )
 
 

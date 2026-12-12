@@ -36,6 +36,7 @@ async def contacts(request: HtmxRequest) -> HTMLResponse:
     if request.scope["htmx"]:
         time.sleep(random.randint(0, 3))
         return templates.TemplateResponse(
+            request,
             "infinite-scroll/partials/content.html",
             {
                 "request": request,
@@ -44,6 +45,7 @@ async def contacts(request: HtmxRequest) -> HTMLResponse:
             },
         )
     return templates.TemplateResponse(
+        request,
         "infinite-scroll/index.html",
         {"request": request, "items": items, "next_page": next_page},
     )
