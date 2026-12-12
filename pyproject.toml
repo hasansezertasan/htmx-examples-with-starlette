@@ -18,6 +18,7 @@ dependencies = [
     "starlette-wtf<1.0.0,>=0.4.5",
     "asgi-htmx<1.0.0,>=0.1.0",
     "jinja-partials==0.3.2",
+    "regex>=2026.12.10",
 ]
 
 [dependency-groups]
