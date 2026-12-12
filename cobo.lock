@@ -1,0 +1,31 @@
+version = 1
+
+[[fragment]]
+path = ".gitignore"
+source = "gitignore"
+update = true
+eol = "lf"
+
+  [[fragment.files]]
+  name = "Python"
+  path = "Python.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "2a58ecc113325340e28eaeb5cca80d48740f4006"
+
+  [[fragment.files]]
+  name = "Node"
+  path = "Node.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "9ff2f29468b104cb0f4c8b00380413f4c7d71ea3"
+
+  [[fragment.files]]
+  name = "Windows"
+  path = "Global/Windows.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "84bffec74db3273565f4c9b3e9ffcc216cec1611"
+
+  [[fragment.files]]
+  name = "macOS"
+  path = "Global/macOS.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "e5328c061b39eb6a3ab3a4310a2a0a0dfb3b2ec8"

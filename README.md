@@ -137,7 +137,7 @@ Requires: Install
 Run the server.
 
 ```bash
-uv run litestar run --reload --debug
+uv run uvicorn app.main:app --port 8000 --reload
 ```
 
 ### `clean`
