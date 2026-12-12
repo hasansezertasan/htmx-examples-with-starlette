@@ -25,11 +25,12 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
         data[id].update(form)
     if request.scope["htmx"]:
         return templates.TemplateResponse(
+            request,
             "click-to-edit/partials/content.html",
             {"request": request, "data": data[id]},
         )
     return templates.TemplateResponse(
-        "click-to-edit/index.html", {"request": request, "data": data[id]}
+        request, "click-to-edit/index.html", {"request": request, "data": data[id]}
     )
 
 
@@ -37,6 +38,7 @@ async def edit(request: Request) -> HTMLResponse:
     """Returns a template response with a form to edit the contact data."""
     id: int = request.path_params.get("id", 0)
     return templates.TemplateResponse(
+        request,
         "click-to-edit/partials/form.html",
         {"request": request, "data": data[id]},
     )

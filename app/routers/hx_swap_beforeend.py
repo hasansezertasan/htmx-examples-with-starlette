@@ -14,7 +14,7 @@ from app.templates import templates
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
     return templates.TemplateResponse(
-        "hx-swap-beforeend/index.html", {"request": request}
+        request, "hx-swap-beforeend/index.html", {"request": request}
     )
 
 
@@ -22,6 +22,7 @@ async def content(request: Request) -> HTMLResponse:
     """Returns the modal page."""
     random_number = random.randint(1, 100)
     return templates.TemplateResponse(
+        request,
         "hx-swap-beforeend/partials/content.html",
         {"request": request, "random_number": random_number},
     )

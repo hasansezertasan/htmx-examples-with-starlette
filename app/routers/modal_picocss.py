@@ -11,13 +11,15 @@ from app.templates import templates
 
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
-    return templates.TemplateResponse("modal-picocss/index.html", {"request": request})
+    return templates.TemplateResponse(
+        request, "modal-picocss/index.html", {"request": request}
+    )
 
 
 async def modal(request: Request) -> HTMLResponse:
     """Returns the modal page."""
     return templates.TemplateResponse(
-        "modal-picocss/partials/content.html", {"request": request}
+        request, "modal-picocss/partials/content.html", {"request": request}
     )
 
 

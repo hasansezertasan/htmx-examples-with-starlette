@@ -19,7 +19,7 @@ async def index(request: HtmxRequest) -> HTMLResponse:
 async def contact(request: HtmxRequest) -> HTMLResponse:
     """Returns a template response with the contact data."""
     return templates.TemplateResponse(
-        "inline-validation/index.html", {"request": request}
+        request, "inline-validation/index.html", {"request": request}
     )
 
 
@@ -35,6 +35,7 @@ async def email(request: HtmxRequest) -> HTMLResponse:
     elif email != "test@test.com":
         email_error = "That email is already taken. Please enter another email.."
     return templates.TemplateResponse(
+        request,
         "inline-validation/partials/content.html",
         {"request": request, "email": email, "email_error": email_error},
     )

@@ -12,7 +12,9 @@ from app.templates import templates
 
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
-    return templates.TemplateResponse("dialogs/index.html", {"request": request})
+    return templates.TemplateResponse(
+        request, "dialogs/index.html", {"request": request}
+    )
 
 
 async def submit(request: HtmxRequest) -> HTMLResponse:

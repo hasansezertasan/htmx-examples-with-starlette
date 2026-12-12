@@ -13,7 +13,7 @@ from app.templates import templates
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
     return templates.TemplateResponse(
-        "confirm-javascript/index.html", {"request": request}
+        request, "confirm-javascript/index.html", {"request": request}
     )
 
 

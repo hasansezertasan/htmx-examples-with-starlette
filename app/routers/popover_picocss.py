@@ -12,14 +12,14 @@ from app.templates import templates
 async def index(request: Request) -> HTMLResponse:
     """Returns the index page."""
     return templates.TemplateResponse(
-        "popover-picocss/index.html", {"request": request}
+        request, "popover-picocss/index.html", {"request": request}
     )
 
 
 async def popover(request: Request) -> HTMLResponse:
     """Returns the popover page."""
     return templates.TemplateResponse(
-        "popover-picocss/partials/content.html", {"request": request}
+        request, "popover-picocss/partials/content.html", {"request": request}
     )
 
 
