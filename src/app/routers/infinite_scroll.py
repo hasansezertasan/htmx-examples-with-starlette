@@ -2,8 +2,8 @@
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
 """Click to Load Example Routes."""
 
+import asyncio
 import random
-import time
 
 from asgi_htmx import HtmxRequest
 from starlette.responses import HTMLResponse, RedirectResponse
@@ -34,7 +34,7 @@ async def contacts(request: HtmxRequest) -> HTMLResponse:
     next_page = page + 1
     items = [generate_contact() for _ in range(10)]
     if request.scope["htmx"]:
-        time.sleep(random.randint(0, 3))
+        await asyncio.sleep(random.randint(0, 3))
         return templates.TemplateResponse(
             request,
             "infinite-scroll/partials/content.html",

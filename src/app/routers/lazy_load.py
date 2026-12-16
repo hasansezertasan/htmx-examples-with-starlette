@@ -2,8 +2,8 @@
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
 """Root Routes."""
 
+import asyncio
 import random
-import time
 
 from starlette.requests import Request
 from starlette.responses import HTMLResponse
@@ -22,7 +22,7 @@ async def index(request: Request) -> HTMLResponse:
 
 async def graph(request: Request) -> HTMLResponse:
     """Returns the index page."""
-    time.sleep(random.randint(1, 3))
+    await asyncio.sleep(random.randint(1, 3))
     return templates.TemplateResponse(
         request, "lazy-load/partials/content.html", {"request": request}
     )
