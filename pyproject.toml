@@ -19,6 +19,8 @@ dependencies = [
   "asgi-htmx<1.0.0,>=0.1.0",
   "jinja-partials==0.3.2",
   "regex>=2026.12.10",
+  "wtforms>=3.1.2,<4.0.0",
+  "starlette-wtf>=0.4.5,<1.0.0",
 ]
 
 [dependency-groups]
@@ -61,7 +63,8 @@ docstring-code-format = true
 
 [tool.vulture]
 # BaseHTTPMiddleware calls dispatch(); vulture can't see that.
-ignore_names = ["dispatch"]
+# ClickToEdit is kept on purpose, although no route uses it yet.
+ignore_names = ["dispatch", "ClickToEdit", "first_name", "last_name"]
 
 [tool.mypy]
 disallow_untyped_defs = true
