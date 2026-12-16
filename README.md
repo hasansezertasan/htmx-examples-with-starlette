@@ -116,6 +116,16 @@ Run all pre-commit hooks.
 pre-commit run --all-files
 ```
 
+### `test`
+
+Requires: install
+
+Run the tests.
+
+```bash
+uv run --group test pytest
+```
+
 ### `run`
 
 Requires: vendor

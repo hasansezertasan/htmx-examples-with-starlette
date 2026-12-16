@@ -17,6 +17,7 @@ help:
 	@echo "  delete-node-modules Delete Node Modules"
 	@echo "  lint                Lint the code"
 	@echo "  format              Format the code"
+	@echo "  test                Run the tests"
 	@echo "  line-count          Count lines of code"
 	@echo "  clean-cache-files   Clean cache files"
 	@echo "  run                 Run the application"
@@ -73,6 +74,10 @@ lint:
 format:
 	ruff format .
 	djlint --reformat $(TEMPLATES_PATH)
+
+.PHONY: test
+test:
+	uv run --group test pytest
 
 .PHONY: line-count
 line-count:
