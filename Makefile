@@ -1,7 +1,7 @@
 # Makefile for project management
 .DEFAULT_GOAL:=all
 SOURCE_BASE_PATH = node_modules
-TARGET_BASE_PATH = app/static/vendor
+TARGET_BASE_PATH = src/app/static/vendor
 
 .PHONY: help
 help:
@@ -56,7 +56,7 @@ copy-vendor:
 
 .PHONY: delete-vendor
 delete-vendor:
-	rm -rf starlette_admin/statics/vendor
+	rm -rf $(TARGET_BASE_PATH)
 
 .PHONY: delete-node-modules
 delete-node-modules:
