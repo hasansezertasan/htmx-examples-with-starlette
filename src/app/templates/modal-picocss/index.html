@@ -8,7 +8,8 @@
             <h2>Modal - PicoCSS</h2>
             <p>Modal - PicoCSS</p>
         </hgroup>
-        <button hx-get="{{ url_for("modal-picocss:modal") }}"
+        <button type="button"
+                hx-get="{{ url_for('modal-picocss:modal') }}"
                 hx-target="#modal"
                 hx-trigger="click"
                 onclick="modal.showModal()">Open Modal</button>

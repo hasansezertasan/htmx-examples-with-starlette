@@ -34,9 +34,9 @@ class HTMXLoggingMiddleware(BaseHTTPMiddleware):
         call_next: RequestResponseEndpoint,
     ) -> Response:
         """Dispatch method for HTMX Logging Middleware."""
-        assert (
-            "htmx" in request.scope
-        ), "HtmxMiddleware must be installed to access htmx details."
+        assert "htmx" in request.scope, (
+            "HtmxMiddleware must be installed to access htmx details."
+        )
         htmx: HtmxDetails = request.scope["htmx"]
         if not htmx:
             return await call_next(request)

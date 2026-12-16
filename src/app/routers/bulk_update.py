@@ -25,12 +25,9 @@ async def users(request: HtmxRequest) -> HTMLResponse:
     """Returns a template response with the user data."""
     if request.scope["htmx"] and request.method == "POST":
         form = await request.form()
-        activated = [key for key in form.keys() if key.startswith("active:")]
+        activated = [key for key in form if key.startswith("active:")]
         for key, value in data.items():
-            if f"active:{key}" in activated:
-                data[key]["status"] = "active"
-            else:
-                data[key]["status"] = "inactive"
+            value["status"] = "active" if f"active:{key}" in activated else "inactive"
         return templates.TemplateResponse(
             request,
             "bulk-update/partials/message.html",

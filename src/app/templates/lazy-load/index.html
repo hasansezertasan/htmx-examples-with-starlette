@@ -17,8 +17,11 @@
             <h2>Lazy Load</h2>
             <p>Lazy Load</p>
         </hgroup>
-        <div hx-get="{{ url_for("lazy-load:graph") }}" hx-trigger="load">
-            <img alt="Result loading..." class="htmx-indicator" width="150" src="{{ static.get_url(path="img/bars.svg") }}" />
+        <div hx-get="{{ url_for('lazy-load:graph') }}" hx-trigger="load">
+            <img alt="Result loading..."
+                 class="htmx-indicator"
+                 width="150"
+                 src="{{ static.get_url(path='img/bars.svg') }}" />
         </div>
     </section>
 {% endblock content %}

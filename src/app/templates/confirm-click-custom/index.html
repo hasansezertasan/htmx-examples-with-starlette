@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block head %}
     <title>Confirm - Click+Custom Event</title>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
-            type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 {% endblock head %}
 {% block content %}
     <section id="example">
@@ -11,7 +10,8 @@
             <p>Confirm - Click+Custom Event</p>
         </hgroup>
         <div>
-            <button hx-get="{{ url_for("confirm-click-custom:confirmed") }}"
+            <button type="button"
+                    hx-get="{{ url_for('confirm-click-custom:confirmed') }}"
                     hx-trigger="confirmed"
                     onClick="Swal.fire({title: 'Confirm', text:'Do you want to continue?'}).then((result)=>{ if(result.isConfirmed){ htmx.trigger(this, 'confirmed'); } })">
                 Click Me

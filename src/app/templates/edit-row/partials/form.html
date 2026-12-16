@@ -1,6 +1,6 @@
 <tr hx-trigger='cancel'
-    class='editing'
-    hx-get="{{ url_for("edit-row:contact", id=item.id) }}">
+    class="editing"
+    hx-get="{{ url_for('edit-row:contact', id=item.id) }}">
     <td>
         <input name='name' value='{{ item.name }}'>
     </td>
@@ -8,8 +8,9 @@
         <input name='email' value='{{ item.email }}'>
     </td>
     <td>
-        <button hx-get="{{ url_for("edit-row:contact", id=item.id) }}">Cancel</button>
-        <button hx-put="{{ url_for("edit-row:contact", id=item.id) }}"
+        <button type="button" hx-get="{{ url_for('edit-row:contact', id=item.id) }}">Cancel</button>
+        <button type="button"
+                hx-put="{{ url_for('edit-row:contact', id=item.id) }}"
                 hx-include="closest tr">Save</button>
     </td>
 </tr>

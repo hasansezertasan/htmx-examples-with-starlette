@@ -9,7 +9,8 @@
             <p>Dialogs - Browser</p>
         </hgroup>
         <div>
-            <button hx-post="{{ url_for("dialogs:submit") }}"
+            <button type="button"
+                    hx-post="{{ url_for('dialogs:submit') }}"
                     hx-prompt="Enter a string"
                     hx-confirm="Are you sure?"
                     hx-target="#response">Prompt Submission</button>

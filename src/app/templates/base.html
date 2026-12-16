@@ -7,9 +7,9 @@
         <meta name="author" content="Hasan Sezer Taşan">
         <meta name="description" content="HTMX Examples with Starlette">
         <meta name="keywords" content="HTMX, Starlette, Python, Web Development">
-        <script src="{{ static.get_url(path='vendor/htmx/htmx.js') }}"
-                type="text/javascript"></script>
-        <link rel="stylesheet" href="{{ static.get_url(path="vendor/picocss/pico.classless.min.css") }}" />
+        <script src="{{ static.get_url(path='vendor/htmx/htmx.js') }}"></script>
+        <link rel="stylesheet"
+              href="{{ static.get_url(path='vendor/picocss/pico.classless.min.css') }}" />
         {% block head %}
             <title>HTMX Examples with Starlette</title>
         {% endblock head %}
@@ -49,7 +49,7 @@
                             <tr>
                                 <th scope="row">Click to Edit</th>
                                 <td>
-                                    <a href="{{ url_for("click-to-edit:index") }}">Click to Edit</a>
+                                    <a href="{{ url_for('click-to-edit:index') }}">Click to Edit</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/click-to-edit/">Tutorial</a>
@@ -60,7 +60,7 @@
                             <tr>
                                 <th scope="row">Bulk Update</th>
                                 <td>
-                                    <a href="{{ url_for("bulk-update:index") }}">Bulk Update</a>
+                                    <a href="{{ url_for('bulk-update:index') }}">Bulk Update</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/bulk-update/">Tutorial</a>
@@ -71,7 +71,7 @@
                             <tr>
                                 <th scope="row">Click to Load</th>
                                 <td>
-                                    <a href="{{ url_for("click-to-load:index") }}">Click to Load</a>
+                                    <a href="{{ url_for('click-to-load:index') }}">Click to Load</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/click-to-load/">Tutorial</a>
@@ -82,7 +82,7 @@
                             <tr>
                                 <th scope="row">Delete Row</th>
                                 <td>
-                                    <a href="{{ url_for("delete-row:index") }}">Delete Row</a>
+                                    <a href="{{ url_for('delete-row:index') }}">Delete Row</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/delete-row/">Tutorial</a>
@@ -93,7 +93,7 @@
                             <tr>
                                 <th scope="row">Edit Row</th>
                                 <td>
-                                    <a href="{{ url_for("edit-row:index") }}">Edit Row</a>
+                                    <a href="{{ url_for('edit-row:index') }}">Edit Row</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/edit-row/">Tutorial</a>
@@ -104,7 +104,7 @@
                             <tr>
                                 <th scope="row">Lazy Loading</th>
                                 <td>
-                                    <a href="{{ url_for("lazy-load:index") }}">Lazy Loading</a>
+                                    <a href="{{ url_for('lazy-load:index') }}">Lazy Loading</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/lazy-load/">Tutorial</a>
@@ -115,7 +115,7 @@
                             <tr>
                                 <th scope="row">Inline Validation</th>
                                 <td>
-                                    <a href="{{ url_for("inline-validation:index") }}">Inline Validation</a>
+                                    <a href="{{ url_for('inline-validation:index') }}">Inline Validation</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/inline-validation/">Tutorial</a>
@@ -126,7 +126,7 @@
                             <tr>
                                 <th scope="row">Infinite Scroll</th>
                                 <td>
-                                    <a href="{{ url_for("infinite-scroll:index") }}">Infinite Scroll</a>
+                                    <a href="{{ url_for('infinite-scroll:index') }}">Infinite Scroll</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/infinite-scroll/">Tutorial</a>
@@ -191,7 +191,7 @@
                             <tr>
                                 <th scope="row">Dialogs - Browser</th>
                                 <td>
-                                    <a href="{{ url_for("dialogs:index") }}">Dialogs - Browser</a>
+                                    <a href="{{ url_for('dialogs:index') }}">Dialogs - Browser</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/examples/dialogs/">Tutorial</a>
@@ -275,10 +275,10 @@
                                 <th scope="row">Confirm</th>
                                 <td>
                                     <p>
-                                        <a href="{{ url_for("confirm-click-custom:index") }}">Confirm - Click+Custom Event</a>
+                                        <a href="{{ url_for('confirm-click-custom:index') }}">Confirm - Click+Custom Event</a>
                                     </p>
                                     <p>
-                                        <a href="{{ url_for("confirm-javascript:index") }}">Confirm - Vanilla JS, hx-confirm</a>
+                                        <a href="{{ url_for('confirm-javascript:index') }}">Confirm - Vanilla JS, hx-confirm</a>
                                     </p>
                                 </td>
                                 <td>
@@ -316,7 +316,7 @@
                                     The <code>ajax-header</code> Extension
                                 </th>
                                 <td>
-                                    <a href="{{ url_for("index") }}">Visit</a>
+                                    <a href="{{ url_for('index') }}">Visit</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/extensions/ajax-header/">Tutorial</a>
@@ -344,7 +344,7 @@
                                     <code>hx-include</code>
                                 </th>
                                 <td>
-                                    <a href="{{ url_for("index") }}">Visit</a>
+                                    <a href="{{ url_for('index') }}">Visit</a>
                                 </td>
                                 <td>
                                     <a href="https://htmx.org/attributes/hx-include/">Tutorial</a>
@@ -369,13 +369,13 @@
                             <tr>
                                 <th scope="row">Dialog - PicoCSS</th>
                                 <td>
-                                    <a href="{{ url_for("modal-picocss:index") }}">Visit</a>
+                                    <a href="{{ url_for('modal-picocss:index') }}">Visit</a>
                                 </td>
                             </tr>
                             <tr>
                                 <th scope="row">Popover - PicoCSS</th>
                                 <td>
-                                    <a href="{{ url_for("popover-picocss:index") }}">Visit</a>
+                                    <a href="{{ url_for('popover-picocss:index') }}">Visit</a>
                                 </td>
                             </tr>
                             <tr>
@@ -390,22 +390,22 @@
                                 </th>
                                 <td>
                                     <p>
-                                        <a href="{{ url_for("hx-swap-inner-html:index") }}"><code>hx-swap="innerHTML"</code></a>
+                                        <a href="{{ url_for('hx-swap-inner-html:index') }}"><code>hx-swap="innerHTML"</code></a>
                                     </p>
                                     <p>
-                                        <a href="{{ url_for("hx-swap-outer-html:index") }}"><code>hx-swap="outerHTML"</code></a>
+                                        <a href="{{ url_for('hx-swap-outer-html:index') }}"><code>hx-swap="outerHTML"</code></a>
                                     </p>
                                     <p>
-                                        <a href="{{ url_for("hx-swap-beforebegin:index") }}"><code>hx-swap="beforebegin"</code></a>
+                                        <a href="{{ url_for('hx-swap-beforebegin:index') }}"><code>hx-swap="beforebegin"</code></a>
                                     </p>
                                     <p>
-                                        <a href="{{ url_for("hx-swap-afterend:index") }}"><code>hx-swap="afterend"</code></a>
+                                        <a href="{{ url_for('hx-swap-afterend:index') }}"><code>hx-swap="afterend"</code></a>
                                     </p>
                                     <p>
-                                        <a href="{{ url_for("hx-swap-afterbegin:index") }}"><code>hx-swap="afterbegin"</code></a>
+                                        <a href="{{ url_for('hx-swap-afterbegin:index') }}"><code>hx-swap="afterbegin"</code></a>
                                     </p>
                                     <p>
-                                        <a href="{{ url_for("hx-swap-beforeend:index") }}"><code>hx-swap="beforeend"</code></a>
+                                        <a href="{{ url_for('hx-swap-beforeend:index') }}"><code>hx-swap="beforeend"</code></a>
                                     </p>
                                 </td>
                             </tr>

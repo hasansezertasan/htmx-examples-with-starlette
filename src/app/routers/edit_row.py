@@ -57,10 +57,10 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
     form = {}
     if request.method == "PUT":
         form = await request.form()
-    for idx, item in enumerate(items):
+    for item in items:
         if item["id"] == id:
-            items[idx].update(form)
-            data = items[idx]
+            item.update(form)
+            data = item
             break
     return templates.TemplateResponse(
         request,

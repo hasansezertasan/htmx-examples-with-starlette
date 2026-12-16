@@ -21,18 +21,21 @@
             <h2>Inline Validation</h2>
             <p>Inline Validation</p>
         </hgroup>
-        <form hx-post="{{ url_for("inline-validation:contact") }}"
+        <form hx-post="{{ url_for('inline-validation:contact') }}"
               onclick="event.preventDefault();">
             <fieldset>
                 <div hx-target="this" hx-swap="outerHTML">
                     <label for="email">
                         Email Address
-                        <input hx-post="{{ url_for("inline-validation:email") }}"
+                        <input hx-post="{{ url_for('inline-validation:email') }}"
                                hx-indicator="#ind"
                                type="email"
                                name="email"
                                placeholder="Email" />
-                        <img src="{{ static.get_url(path="img/bars.svg") }}" class="htmx-indicator" id="ind">
+                        <img alt="Loading"
+                             src="{{ static.get_url(path='img/bars.svg') }}"
+                             class="htmx-indicator"
+                             id="ind">
                     </label>
                 </div>
                 <label for="first_name">

@@ -13,7 +13,8 @@
             <h2>Popover - PicoCSS</h2>
             <p>Popover - PicoCSS</p>
         </hgroup>
-        <button hx-get="{{ url_for("popover-picocss:popover") }}"
+        <button type="button"
+                hx-get="{{ url_for('popover-picocss:popover') }}"
                 hx-target="#popover"
                 hx-trigger="click"
                 popovertarget="popover">Open Popover</button>
