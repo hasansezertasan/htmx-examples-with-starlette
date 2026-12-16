@@ -33,106 +33,92 @@ This project uses the following third-party libraries:
 
 The commands below can also be executed using the [xc task runner](https://xcfile.dev/), which combines the usage instructions with the actual commands. Simply run `xc`, it will popup an interactive menu with all available tasks.
 
+The tools come from `.config/mise.toml`, so keep [mise](https://mise.jdx.dev/) activated in your shell.
+
 ### `setup`
 
-Setup the development environment.
+Install the tools.
 
 ```bash
-brew install uv
+mise install
 ```
 
 ### `install`
 
-Install the dependencies.
+Requires: setup
+
+Install the dependencies and the pre-commit hooks.
 
 run: once
 
 ```bash
 uv sync --all-groups
-uv run pre-commit install
+npm install
+pre-commit install
+```
+
+### `vendor`
+
+Requires: install
+
+Copy the frontend libraries from `node_modules` into `src/app/static/vendor`.
+
+```bash
+make copy-vendor
 ```
 
 ### `upgrade`
 
-Requires: Install
+Requires: install
 
 Upgrade the dependencies.
 
 ```bash
 uv lock --upgrade
-uv run pre-commit autoupdate
+pre-commit autoupdate
 ```
 
 ### `lint`
 
-Requires: Install
+Requires: install
 
-Run the linter.
+Run the linters.
 
 ```bash
 typos
-markdown-toc -i README.md --bullets "-"
 markdownlint-cli2 .
-ruff check . --fix
+ruff check .
+djlint --lint src/app/templates
 vulture src
 yamllint .
-actionlint
 taplo lint
 ```
 
 ### `format`
 
-Requires: Install
+Requires: install
 
-Run the formatter.
+Run the formatters.
 
 ```bash
-uv run ruff format .
+ruff format .
+djlint --reformat src/app/templates
 taplo format
 ```
 
 ### `pre-commit`
 
-Requires: Install
+Requires: install
 
-Run the formatter.
-
-```bash
-uv run pre-commit run --all-files
-```
-
-### `manual-test`
-
-Run the manual test.
+Run all pre-commit hooks.
 
 ```bash
-uv pip install -e .
-uv run makefile-parser tests/Makefile.sample > output.json
-```
-
-### `test`
-
-Requires: Install
-
-Run the tests.
-
-```bash
-uv run pytest
-```
-
-### `ci`
-
-Requires: install, lint, format, test
-
-Run the tests.
-
-```bash
-echo "Running CI..."
+pre-commit run --all-files
 ```
 
 ### `run`
 
-Requires: Install
+Requires: vendor
 
 Run the server.
 

@@ -1,7 +1,9 @@
 # Makefile for project management
-.DEFAULT_GOAL:=all
+# The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
+.DEFAULT_GOAL:=help
 SOURCE_BASE_PATH = node_modules
 TARGET_BASE_PATH = src/app/static/vendor
+TEMPLATES_PATH = src/app/templates
 
 .PHONY: help
 help:
@@ -9,13 +11,12 @@ help:
 	@echo ""
 	@echo "Commands:"
 	@echo "  help                Show this help message"
-	@echo "  install             Install dependencies"
+	@echo "  install             Install dependencies and the pre-commit hooks"
 	@echo "  copy-vendor         Copy vendor files"
 	@echo "  delete-vendor       Delete vendor files"
 	@echo "  delete-node-modules Delete Node Modules"
 	@echo "  lint                Lint the code"
 	@echo "  format              Format the code"
-	@echo "  test                Run tests"
 	@echo "  line-count          Count lines of code"
 	@echo "  clean-cache-files   Clean cache files"
 	@echo "  run                 Run the application"
@@ -24,11 +25,11 @@ help:
 .PHONY: install
 install:
 	@echo "Installing Python dependencies..."
-	poetry shell
-	poetry lock
-	poetry install
+	uv sync --all-groups
 	@echo "Installing Node dependencies..."
 	npm install
+	@echo "Installing the pre-commit hooks..."
+	pre-commit install
 
 .PHONY: copy-vendor
 copy-vendor:
@@ -64,27 +65,23 @@ delete-node-modules:
 
 .PHONY: lint
 lint:
+	typos
 	ruff check .
-	djlint --lint .
-	codespell .
+	djlint --lint $(TEMPLATES_PATH)
 
 .PHONY: format
 format:
 	ruff format .
-	djlint --reformat .
-
-.PHONY: test
-test:
-	pytest -v -s tests
+	djlint --reformat $(TEMPLATES_PATH)
 
 .PHONY: line-count
 line-count:
-	pygount --format=summary --folders-to-skip=vendor,node_modules .
+	uvx pygount --format=summary --folders-to-skip=vendor,node_modules .
 
 .PHONY: clean-cache-files
 clean-cache-files:
-	frenchmaid clean
+	uvx frenchmaid clean
 
 .PHONY: run
 run:
-	uvicorn app.main:app --port 8000 --reload
+	uv run uvicorn app.main:app --port 8000 --reload
