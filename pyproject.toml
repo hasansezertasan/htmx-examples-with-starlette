@@ -18,8 +18,6 @@ requires-python = ">=3.13"
 dependencies = [
     "uvicorn==0.49.0",
     "starlette[full]==1.3.1",
-    "wtforms<4.0.0,>=3.1.2",
-    "starlette-wtf<1.0.0,>=0.4.5",
     "asgi-htmx<1.0.0,>=0.1.0",
     "jinja-partials==0.3.2",
     "regex>=2026.12.10",
