@@ -86,11 +86,11 @@ Run the linters.
 
 ```bash
 typos
-markdownlint-cli2 .
+markdownlint-cli2 --config .config/.markdownlint-cli2.yaml .
 ruff check .
 djlint --lint src/app/templates
 vulture src
-yamllint .
+yamllint -c .config/.yamllint.yaml .
 taplo lint
 ```
 
