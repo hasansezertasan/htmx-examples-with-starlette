@@ -4,7 +4,7 @@
 import pytest
 from starlette.testclient import TestClient
 
-from app.routers import edit_row
+from htmx_examples_with_starlette.routers import edit_row
 from tests.conftest import HTMX_HEADERS
 
 PREFIX = "/edit-row"

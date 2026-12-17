@@ -3,10 +3,9 @@
 
 import re
 
-import pytest
 from starlette.testclient import TestClient
 
-from app.routers import delete_row
+from htmx_examples_with_starlette.routers import delete_row
 from tests.conftest import HTMX_HEADERS
 
 
@@ -48,7 +47,7 @@ def test_htmx_delete_removes_row(client: TestClient) -> None:
     """An htmx DELETE removes the item and returns an empty 200."""
     response = client.delete("/delete-row/contact/0", headers=HTMX_HEADERS)
     assert response.status_code == 200
-    assert response.text == ""
+    assert not response.text
     assert [item["name"] for item in delete_row.items] == [
         "Angie MacDowell",
         "Fuqua Tarkenton",

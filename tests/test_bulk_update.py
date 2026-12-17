@@ -3,7 +3,7 @@
 
 from starlette.testclient import TestClient
 
-from app.routers import bulk_update
+from htmx_examples_with_starlette.routers import bulk_update
 from tests.conftest import HTMX_HEADERS
 
 URL = "/bulk-update/users"
@@ -71,9 +71,7 @@ def test_htmx_post_change_is_visible_on_next_get(client: TestClient) -> None:
     assert "checked" in _checkbox(page, "kim@yee.org")
 
 
-def test_htmx_post_without_checkboxes_deactivates_everyone(
-    client: TestClient,
-) -> None:
+def test_htmx_post_without_checkboxes_deactivates_everyone(client: TestClient) -> None:
     """An empty submission deactivates all users."""
     response = client.post(URL, headers=HTMX_HEADERS, data={})
     assert "Activated 0 and deactivated 4 users" in response.text

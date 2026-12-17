@@ -1,108 +1,49 @@
-# >>> cobo:begin >>>
-# Common settings that generally should always be used with your language specific settings
-
-# Auto detect text files and perform LF normalization
-*          text=auto
-
-#
-# The above will handle all files NOT found below
-#
-
-# Documents
-*.bibtex   text diff=bibtex
-*.doc      diff=astextplain
-*.DOC      diff=astextplain
-*.docx     diff=astextplain
-*.DOCX     diff=astextplain
-*.dot      diff=astextplain
-*.DOT      diff=astextplain
-*.pdf      diff=astextplain
-*.PDF      diff=astextplain
-*.rtf      diff=astextplain
-*.RTF      diff=astextplain
-*.md       text diff=markdown
-*.mdx      text diff=markdown
-*.tex      text diff=tex
-*.adoc     text
-*.textile  text
-*.mustache text
-*.csv      text eol=crlf
-*.tab      text
-*.tsv      text
-*.txt      text
-*.sql      text
-*.epub     diff=astextplain
-
-# Graphics
-*.png      binary
-*.jpg      binary
-*.jpeg     binary
-*.gif      binary
-*.tif      binary
-*.tiff     binary
-*.ico      binary
-# SVG treated as text by default.
-*.svg      text
-# If you want to treat it as binary,
-# use the following line instead.
-# *.svg    binary
-*.eps      binary
-
-# Scripts
-*.bash     text eol=lf
-*.fish     text eol=lf
-*.ksh      text eol=lf
-*.sh       text eol=lf
-*.zsh      text eol=lf
-# These are explicitly windows files and should use crlf
-*.bat      text eol=crlf
-*.cmd      text eol=crlf
-*.ps1      text eol=crlf
-
-# Serialisation
-*.json     text
-*.toml     text
-*.xml      text
-*.yaml     text
-*.yml      text
-
-# Archives
-*.7z       binary
-*.bz       binary
-*.bz2      binary
-*.bzip2    binary
-*.gz       binary
-*.lz       binary
-*.lzma     binary
-*.rar      binary
-*.tar      binary
-*.taz      binary
-*.tbz      binary
-*.tbz2     binary
-*.tgz      binary
-*.tlz      binary
-*.txz      binary
-*.xz       binary
-*.Z        binary
-*.zip      binary
-*.zst      binary
-
-# Text files where line endings should be preserved
-*.patch    -text
-
-#
-# Exclude files from exporting
-#
-
-.gitattributes export-ignore
-.gitignore     export-ignore
-.gitkeep       export-ignore
-# <<< cobo:end sha256=295e5aea1e97d77b0e195572421d60c078f05d203adccabc3afa65653cc52056 <<<
-
-# Check out text files with LF everywhere, even with core.autocrlf=true;
-# text=auto alone only normalizes what gets committed.
+# Normalize line endings. Store everything as LF in the repo, matching the
+# ruff/EditorConfig LF policy, so CRLF from Windows checkouts never leaks in.
 * text=auto eol=lf
 
-# Generated files — collapse in GitHub PR diffs
+# Scripts keep platform-appropriate endings on checkout.
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Explicit binaries: never normalize, never diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.whl binary
+
+# SVGs are XML: keep them text so they normalize and diff line-by-line.
+*.svg text
+
+# GitHub Linguist overrides — keep language stats and diffs meaningful.
+src/htmx_examples_with_starlette/_version.py linguist-generated=true
+CHANGELOG.md linguist-generated=true
 uv.lock linguist-generated=true
 package-lock.json linguist-generated=true
+cobo.lock linguist-generated=true
+docs/** linguist-documentation
+
+# Expand the archival placeholders in .git_archival.txt when creating a `git
+# archive` (e.g. GitHub source tarballs) so hatch-vcs/setuptools-scm can recover
+# the tag-derived version without a .git directory. Must NOT be export-ignored --
+# the file has to ship inside the archive.
+.git_archival.txt export-subst
+
+# Keep `git archive` tarballs lean (development-only paths are excluded).
+.github/ export-ignore
+.devcontainer/ export-ignore
+.vscode/ export-ignore
+tests/ export-ignore
+docs/ export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+.editorconfig export-ignore

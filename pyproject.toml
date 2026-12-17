@@ -1,17 +1,39 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
-name = "htmx-examples-with-starlette"
-version = "0.1.0"
+name = "htmx_examples_with_starlette"
 description = "HTMX examples from the official website implemented using Starlette."
+license = "MIT"
 readme = "README.md"
-authors = [{ name = "Hasan Sezer Taşan", email = "hasansezertasan@gmail.com" }]
+authors = [
+  { name = "Hasan Sezer Taşan", email = "hasansezertasan@gmail.com" },
+]
 maintainers = [
   { name = "Hasan Sezer Taşan", email = "hasansezertasan@gmail.com" },
 ]
-license = { text = "MIT" }
+dynamic = ["version"]
+keywords = [
+  "htmx",
+  "starlette",
+  "examples",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Web Environment",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python",
+  "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+  "Typing :: Typed",
+]
 requires-python = ">=3.13"
 dependencies = [
   "uvicorn==0.49.0",
@@ -23,65 +45,657 @@ dependencies = [
   "starlette-wtf>=0.4.5,<1.0.0",
 ]
 
+[project.urls]
+changelog = "https://github.com/hasansezertasan/htmx_examples_with_starlette/blob/main/CHANGELOG.md"
+homepage = "https://github.com/hasansezertasan/htmx_examples_with_starlette"
+issues = "https://github.com/hasansezertasan/htmx_examples_with_starlette/issues"
+releasenotes = "https://github.com/hasansezertasan/htmx_examples_with_starlette/releases"
+source = "https://github.com/hasansezertasan/htmx_examples_with_starlette.git"
+
+
 [dependency-groups]
-lint = ["mypy>=2.5.0"]
-test = ["pytest>=8.1.1,<10.0.0"]
+dev = [
+  "tox==4.64.10",
+  "tox-uv==1.36.1",
+  "debugpy==1.8.22",
+  { include-group = "style" },
+  { include-group = "test" },
+]
+style = [
+  "basedpyright==1.40.2",
+  "detect-secrets==1.5.0",
+  "editorconfig-checker==3.8.0",
+  "import-linter==2.15",
+  "mypy==2.5.0",
+  "pylint==4.0.6",
+  "pyrefly==1.2.0",
+  "ruff==0.17.7",
+  "slotscheck==0.21.0",
+  "taplo==0.9.3",
+  "ty==0.0.66",
+  # regex ships no type information.
+  "types-regex==2026.12.10.20261216",
+  "typos==1.53.0",
+  "zuban==0.9.1",
+]
+# semgrep is deliberately its own group rather than part of `style`: `dev`
+# includes `style` wholesale, so a plain `uv sync` — and every Windows/macOS
+# cell in ci.yml, which runs `uv run --locked tox run` — would download and
+# unpack ~215 MB (the wheel bundles a native semgrep-core) for a tool that only
+# ever executes in the Linux-only `style` job. The tox `style` env lists this
+# group explicitly. Still a single version source, same as every other pin.
+sast = [
+  "semgrep==1.180.0",
+]
+# Dependency hygiene gets its own group for the same reason `sast` does: it is
+# only ever run by the on-demand `deps` tox env and the `deps` CI job, so a plain
+# `uv sync` should not install it. deptry checks the imports against the declared
+# dependencies (missing, transitive, misplaced or obsolete); creosote flags
+# declared runtime dependencies that nothing imports.
+deps = [
+  "creosote==5.2.0",
+  "deptry==0.25.1",
+]
+test = [
+  "coverage-enable-subprocess==1.0",
+  "coverage[toml]==7.16.2",
+  "pytest-mock==3.16.0",
+  "pytest-rerunfailures==16.7",
+  "pytest-xdist[psutil]==3.8.0",
+  "pytest==9.1.1",
+  "pytest-sugar",
+  "dirty-equals",
+  "inline-snapshot",
+  "pytest-deadfixtures==3.1.0",
+]
+tool = [
+  "commitizen==4.17.0",
+  # "marimo==0.15.2",
+  # "inflection==0.5.1",
+]
+prek = [
+  "prek==0.6.1",
+]
+
+
+[build-system]
+
+requires = ["hatchling", "hatch-vcs"]
+
+build-backend = "hatchling.build"
+
+
+[tool.uv]
+add-bounds = "exact"
+cache-keys = [
+  { file = "pyproject.toml" },
+  { git = { commit = true, tags = true } },
+]
+package = true
+trusted-publishing = "always"
+
+
+[tool.hatch.version]
+source = "vcs"
+# Last-resort sentinel: only used when a build sees neither a .git directory nor
+# an expanded .git_archival.txt (e.g. an archive of a commit with no reachable
+# tag). "0.0.0" reads clearly as "version could not be determined" rather than
+# masquerading as a real early release. See .git_archival.txt + .gitattributes
+# `export-subst` for the archive path that recovers the real tag-derived version.
+fallback-version = "0.0.0"
+
 
 [tool.hatch.build]
-# `make vendor` fills this git-ignored folder; ship it in the sdist and wheel.
-artifacts = ["src/app/static/vendor/"]
+# `mise run vendor` fills this git-ignored folder; ship it in the sdist and wheel.
+artifacts = ["src/htmx_examples_with_starlette/static/vendor/"]
+hooks.vcs.version-file = "src/htmx_examples_with_starlette/_version.py"
 
-# The project name doesn't match the package, so point hatchling at it.
-[tool.hatch.build.targets.wheel]
-packages = ["src/app"]
 
+[tool.hatch.version.raw-options]
+version_scheme = "only-version"
+local_scheme = "no-local-version"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+
+[tool.hatch.build.targets.sdist]
+# The package uses a src layout, so the source tree lives under /src (not
+# /htmx_examples_with_starlette); including /src ships the actual modules -- and, for
+# C-extension projects, the .pyx/.pxd sources needed to compile from the sdist.
+include = [
+  "/README.md",
+  "LICENSE",
+  "/src",
+  "/tests",
+]
+
+
+[tool.commitizen]
+# Commit-authoring and message linting only. release-please owns version
+# bumping, git tagging, and CHANGELOG.md (see .github/release-please-config.json),
+# so the bump/tag/changelog settings are intentionally omitted here to avoid two
+# tools competing over the same tags and changelog file.
+name = "cz_conventional_commits"
 
 [tool.pytest.ini_options]
-minversion = "8.0"
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra --strict-markers"
-
-[tool.ruff]
-show-fixes = true
-fix = true
-
-
-[tool.ruff.lint]
-# Run `ruff linter` command to see all available linters and their descriptions
-extend-select = [
-  "CPY", # flake8-copyright
-  "D",   # pydocstyle
-  "I",   # isort
+addopts = "-ra -v --tb=short --strict-markers --doctest-glob=README.md"
+filterwarnings = [
+  "error",
+  # Starlette's own testclient still names the deprecated anyio alias.
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
 ]
-ignore = [
-  "F401", # `unused-import`
+# The project README is the deliberately small Markdown doctest surface. Other
+# Markdown files can use illustrative snippets without becoming pytest inputs.
+testpaths = ["tests", "README.md"]
+doctest_optionflags = "ELLIPSIS IGNORE_EXCEPTION_DETAIL NORMALIZE_WHITESPACE"
+xfail_strict = true
+
+
+[tool.coverage.run]
+branch = true
+# Match `_version.py` wherever it resolves: `src/...` in editable dev installs and
+# `.../site-packages/...` when tox/CI installs the built (non-editable) wheel. A
+# `src/**`-only pattern silently misses the installed copy and reports it at 0%.
+omit = ["*/_version.py"]
+parallel = true
+# Store data-file paths relative to the project root so `.coverage` files produced
+# on different runners/OSes merge in the `coverage-combine` CI job without
+# absolute-path mismatches. Complements the `[tool.coverage.paths]` remap below
+# (which unifies the src/ vs site-packages layouts).
+relative_files = true
+source_pkgs = ["htmx_examples_with_starlette", "tests"]
+
+
+[tool.coverage.paths]
+# Unify coverage data across environments. tox installs the built wheel into
+# each env's site-packages, so the same source file is measured under a different
+# `.tox/<env>/.../site-packages/htmx_examples_with_starlette` path per interpreter. Without
+# remapping those back to the canonical `src/` tree, `coverage combine` keeps a
+# separate copy per env and a version-gated line covered in one interpreter but not
+# another is wrongly counted as missed — silently failing the `fail_under` gate.
+# `tests` needs no remapping: it is never installed, so every environment measures
+# it at the same repo-local path.
+htmx_examples_with_starlette = ["src/htmx_examples_with_starlette", "*/site-packages/htmx_examples_with_starlette"]
+
+
+[tool.coverage.report]
+# Untestable code is excluded per site with `# pragma: no cover`, not with blanket
+# patterns here: a regex matching a `def` line excludes the *whole function body*,
+# so a pattern like `def main\(` would silently un-measure any future `main()`
+# with real logic (and did mask the tested GUI/TUI entrypoints). Pragmas carry the
+# exclusion decision next to the code it affects.
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
 ]
-preview = true
+fail_under = 99
+# Patterns match both the `src/` (editable) and installed (`site-packages`)
+# layouts (see [tool.coverage.run] omit).
+omit = ["*/_version.py"]
+show_missing = true
+skip_covered = true
 
-
-[tool.ruff.lint.flake8-copyright]
-author = "Hasan Sezer Taşan <hasansezertasan@gmail.com>"
-
-[tool.ruff.lint.pydocstyle]
-convention = "google"
-
-[tool.ruff.lint.isort]
-known-first-party = ["app"]
-
-[tool.ruff.format]
-docstring-code-format = true
 
 [tool.vulture]
 # BaseHTTPMiddleware calls dispatch(); vulture can't see that.
 # ClickToEdit is kept on purpose, although no route uses it yet.
-ignore_names = ["dispatch", "ClickToEdit", "first_name", "last_name"]
+# ``pytest_*`` (conftest hooks) and fixtures are consumed by pytest, and
+# ``PROJECT_NAME`` is package metadata kept for later use.
+ignore_decorators = ["@pytest.fixture"]
+ignore_names = ["dispatch", "ClickToEdit", "first_name", "last_name", "pytest_*", "PROJECT_NAME"]
+min_confidence = 60
+paths = ["src", "tests"]
+
+
+[tool.deptry]
+# `known_first_party` is explicit because the tox `deps` env installs the built
+# wheel, so without it deptry reads the project's own imports as a third-party
+# transitive dependency (DEP003). Add further `per_rule_ignores` entries for the
+# project's own findings, e.g. DEP003 for a package only importable through
+# another declared one, or DEP002 for an optional import guarded by try/except.
+# See https://deptry.com/rules-violations/.
+# Excluded: the Sphinx config, the build hook (its imports belong to
+# `[build-system].requires`, not the runtime dependencies), the benchmarks and the
+# worker probe script (neither ships in the wheel; pytest and anyio come from
+# the dev tooling).
+extend_exclude = [
+]
+known_first_party = ["htmx_examples_with_starlette"]
+
+
+[tool.slotscheck]
+strict-imports = false
+
+
+[tool.importlinter]
+root_package = "htmx_examples_with_starlette"
+
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture of the example app"
+type = "layers"
+# Layers are listed high -> low: a layer may import lower layers but never a
+# higher one. Modules joined by ` | ` on one line are independent SIBLINGS that
+# may not import each other. `main` assembles the app from the routers, the
+# middleware and the static mount; the routers render through `templates`; and
+# `config` is the leaf every layer may read.
+#
+# `exhaustive` makes the contract fail when a module of
+# `htmx_examples_with_starlette` is not named in `layers`, so a new top-level
+# module is a deliberate architecture decision. The `exhaustive_ignores`
+# entries are the non-layer foundations: the metadata and hatch-vcs version
+# modules.
+containers = ["htmx_examples_with_starlette"]
+exhaustive = true
+exhaustive_ignores = [
+  "__metadata__",
+  "_version",
+]
+layers = [
+  "main",
+  "routers | middlewares | static",
+  "templates | forms | logger",
+  "config",
+]
+
+
+[tool.ruff]
+fix = true
+output-format = "full"
+preview = true
+show-fixes = true
+src = ["src", "tests"]
+target-version = "py313"
+unsafe-fixes = true
+
+
+[tool.ruff.analyze]
+detect-string-imports = true
+preview = true
+
+
+[tool.ruff.format]
+docstring-code-format = true
+line-ending = "lf"
+preview = true
+skip-magic-trailing-comma = true
+
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+# Two opinionated ruff 0.16 preview rules are disabled: RUF105 would rewrite the
+# portable `# noqa` comments into ruff's own `# ruff: ignore` syntax (its docs note
+# `# noqa` is needed for cross-tool compatibility), and RUF201 would rewrite every
+# rule *code* in this config's selectors into long rule *names*. Both are stylistic.
+ignore = ["COM812", "FIX", "RUF105", "RUF201", "TD"]
+logger-objects = ["htmx_examples_with_starlette.logger.logger"]
+preview = true
+select = ["ALL"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["htmx_examples_with_starlette"]
+# skip-magic-trailing-comma = true
+split-on-trailing-comma = false
+
+[tool.ruff.lint.flake8-copyright]
+author = "Hasan Sezer Taşan <hasansezertasan@gmail.com>"
+
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5
+
+
+[tool.ruff.lint.pycodestyle]
+ignore-overlong-task-comments = true
+
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+
+[tool.ruff.lint.per-file-ignores]
+# Recursive glob so nested test packages (tests/cli, tests/gui, ...) are covered.
+# Tests legitimately use asserts/magic values, reach into package internals, and
+# don't need return-value documentation on their fixtures and helpers.
+"tests/**/*.py" = [
+  "S101",
+  "PLR2004",
+  "PLC2701",
+  "DOC201",
+  # Fixtures such as `client` are requested for their side effect, async
+  # stand-ins replace awaitables, and the state-restoring fixtures are
+  # autouse on purpose.
+  "ARG001",
+  "RUF029",
+  "pytest-fixture-autouse",
+]
+# Starlette route handlers must be async and take the request, even when a
+# demo handler neither awaits nor reads it; the demo data is fake on purpose.
+"src/htmx_examples_with_starlette/routers/*.py" = ["ARG001", "RUF029", "S311"]
+
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = true
+
+
+[tool.ruff.lint.ruff]
+parenthesize-tuple-in-subscript = true
+
 
 [tool.mypy]
-disallow_untyped_defs = true
+files = ["src", "tests"]
+# asgi-htmx, jinja-partials and starlette-wtf ship no type information.
 ignore_missing_imports = true
-strict = true
 pretty = true
+python_version = "3.13"
+strict = true
+
+
+[tool.basedpyright]
+exclude = [".venv"]
+include = ["src/htmx_examples_with_starlette"]
+pythonVersion = "3.13"
+venv = ".venv"
+# venvPath is the directory *containing* the venv, not the venv itself; ".venv"
+# here would make basedpyright look for ".venv/.venv". Use "." so both the venv
+# and basedpyright's strict ruleset resolve the project's installed deps.
+venvPath = "."
+
+
+[tool.ty.src]
+include = ["src", "tests"]
+respect-ignore-files = false
+
+
+[tool.ty.environment]
+python-version = "3.13"
+
+
+[tool.ty.terminal]
+error-on-warning = true
+
+
+[tool.pyrefly]
+python-version = "3.13"
+project-includes = ["src"]
+
+[tool.pylint.main]
+# pylint runs as an always-on gate that deliberately overlaps ruff's PL* rules.
+# Its canonical invocation is `pylint src`, so it never descends into tests; this
+# ignore-paths is a defensive scope guard for broader invocations (`pylint .`,
+# filename-passing hooks). Tests are linted by ruff, not pylint.
+ignore-paths = ["^tests/.*$"]
+# `.pyi` stubs (the c-extension type stub) are signature-only: their bodies are
+# `...` and every parameter is unused by construction, so pylint's unused-argument
+# check is a guaranteed false positive there. Stubs are type-checked by the
+# type-checker gate, not pylint.
+ignore-patterns = ['.*\.pyi$']
+
+[tool.pylint."messages control"]
+# Only formatter-owned checks, the docstring family, and too-few-public-methods
+# are disabled so pylint is usable out of the box; everything else stays on.
+disable = [
+  "line-too-long", # C0301 — ruff-format owns line length
+  "missing-module-docstring", # C0114
+  "missing-class-docstring", # C0115
+  "missing-function-docstring", # C0116
+  "too-few-public-methods", # R0903 — trips dataclasses / config / Protocol classes
+  # C0415 — the cli->tui/gui/web dispatch, and each component's own heavy or
+  # platform-conditional import (tkinter, uvicorn, the worker's uvloop probe),
+  # are deliberately lazy so import-linter's layering contract holds and a
+  # framework is only imported when the code path that needs it actually runs.
+  # Textual is the exception: the TUI imports it at module scope so `InfoApp`
+  # can be defined there and driven by the headless pilot.
+  "import-outside-toplevel",
+  # W0706 — the generated TUI entry point explicitly re-raises
+  # KeyboardInterrupt/SystemExit ahead of a broad `except Exception` to make the
+  # "let these propagate" intent obvious to readers, even though BaseException
+  # subclasses wouldn't be caught by the Exception clause anyway.
+  "try-except-raise",
+  # R0801 — the component skeletons (gui/tui/mcp/worker) are deliberately
+  # parallel: each fetches package metadata and formats the same info block the
+  # same way. That structural symmetry is a feature of the layout, not
+  # copy-paste debt, and R0801 cannot be suppressed inline at the call site.
+  "duplicate-code",
+]
+
+[tool.pylint.design]
+max-args = 10
+max-positional-arguments = 10
+max-branches = 20
+
+[tool.typos.files]
+# The answers file can record a `git describe` string (`v1.2.3-4-g<hash>`), and
+# a fragment of the hex hash can read as a misspelled word, failing the check on
+# a hash nobody chose. The file is machine-written with no prose to check. The prek hook passes
+# `--force-exclude`, so the exclusion holds there as well as in `tox -e style`.
+extend-exclude = [
+  ".copier-answers.yml",
+]
+
+[tool.tox]
+# The ``worker`` env is intentionally omitted: it starts a broker-bound process
+# and would hang/fail under ``tox run`` in CI (where no broker is available).
+# The worker is covered by its pytest TestBroker suite; run it on demand with
+# ``tox -e worker`` when a broker is up (e.g. inside the devcontainer).
+env_list = [
+  "style",
+  "3.15",
+  "3.14",
+  "3.13",
+]
+requires = ["tox>=4"]
+
+
+[tool.tox.env_run_base]
+commands = [
+  [
+    "coverage",
+    "run",
+    "--module",
+    "pytest",
+    "-v",
+    "--tb=short",
+    "--basetemp={env_tmp_dir}",
+    { replace = "posargs", default = [
+    ], extend = true },
+  ],
+]
+dependency_groups = ["test"]
+description = "Run the tests under {base_python}"
+env_tmp_dir = "{toxworkdir}/tmp/{envname}"
+# Arms coverage-enable-subprocess so xdist/subprocess workers are measured too;
+# `coverage run` plus `parallel = true` writes per-env data files that the CI
+# `coverage combine` step merges.
+set_env = { COVERAGE_PROCESS_START = "{tox_root}/pyproject.toml" }
+# Non-editable: `uv sync --no-editable` builds the project and installs it into
+# site-packages, the layout `[tool.coverage.paths]` remaps and the per-component
+# coverage gates measure.
+package = "wheel"
+# Every env installs from uv.lock (`uv sync --locked`), so tox tests and lints
+# the exact versions the lockfile pins. The plain `uv-venv-runner` resolves the
+# project's own dependencies fresh on every env creation (tox's
+# `use_frozen_constraints` never reaches its `uv pip install`), so a newer
+# release could float in and clash with a pinned tool such as semgrep.
+runner = "uv-venv-lock-runner"
+
+
+[tool.tox.env.style]
+base_python = ["3.13"]
+commands = [
+  [
+    "ruff",
+    "check",
+    "--no-fix",
+  ],
+  [
+    "ruff",
+    "format",
+    "--check",
+    "--diff",
+  ],
+  [
+    "mypy",
+    "--python-version",
+    "3.13",
+  ],
+  [
+    "mypy",
+    "--python-version",
+    "3.15",
+  ],
+  # Style runs once on Linux, so explicitly sweep platform-gated branches that
+  # mypy would otherwise prune as unreachable on the host platform.
+  [
+    "mypy",
+    "--platform",
+    "win32",
+  ],
+  [
+    "mypy",
+    "--platform",
+    "darwin",
+  ],
+  [
+    "basedpyright",
+  ],
+  [
+    "ty",
+    "check",
+  ],
+  [
+    "pyrefly",
+    "check",
+  ],
+  [
+    "zuban",
+    "check",
+    "src",
+  ],
+  [
+    "pylint",
+    "src",
+  ],
+  [
+    "python",
+    "-m",
+    "slotscheck",
+    "src",
+  ],
+  [
+    "lint-imports",
+  ],
+  # Rules-database SAST. Deliberately style-env-only (like ty/pyrefly/zuban) and
+  # not a prek hook: semgrep keeps no on-disk rule cache, so a pre-commit hook
+  # would make a registry request on every `git commit`. The ruleset is named
+  # explicitly rather than `--config auto` so rule selection does not depend on
+  # language auto-detection; it is still fetched from the registry, which is why
+  # this cannot be vendored. `--error` makes findings blocking;
+  # silence a false positive with a trailing `# nosemgrep: <rule-id>`.
+  [
+    "semgrep",
+    "scan",
+    "--config",
+    "p/python",
+    "--error",
+    "--metrics=off",
+    "src",
+  ],
+  # taplo only auto-discovers `.taplo.toml` at the root, so both passes name
+  # `.config/.taplo.toml` explicitly.
+  [
+    "taplo",
+    "lint",
+    "--config",
+    ".config/.taplo.toml",
+    "*.toml",
+    ".config/*.toml",
+  ],
+  # A strict `--check` gate, not fix mode: a generated file that taplo would
+  # rewrite fails its own CI on first push.
+  # `.config/.taplo.toml` disables array auto expand/collapse so the shipped
+  # layout is the canonical one regardless of which components are enabled. The
+  # `*.toml` and `.config/*.toml` globs are non-recursive, so they scope taplo to
+  # this project's own TOML (pyproject/prek/cobo.lock at the root, mise/taplo in
+  # `.config/`) without walking vendored `.tox`/`.venv`/site-packages trees — no
+  # exclude config needed.
+  [
+    "taplo",
+    "format",
+    "--config",
+    ".config/.taplo.toml",
+    "--check",
+    "--diff",
+    "*.toml",
+    ".config/*.toml",
+  ],
+  [
+    "typos",
+    "--diff",
+  ],
+  [
+    "ec",
+    "-config",
+    ".config/.editorconfig-checker.json",
+  ],
+  # Collects (does not run) the suite and flags fixtures that are never used --
+  # cheap, deterministic, and a natural fit next to the other whole-program
+  # analyzers above (lint-imports, slotscheck).
+  [
+    "pytest",
+    "--dead-fixtures",
+  ],
+]
+# `test` is included so the type checkers that scope tests (e.g. ty) can
+# resolve pytest and other test-only imports.
+dependency_groups = ["sast", "style", "test"]
+description = "Run Checkers, Linters and Formatters"
+runner = "uv-venv-lock-runner"
+
+
+# On-demand and CI-only (not in env_list, like `integration`): the `deps` job in
+# ci.yml runs it and `check` aggregates that job. `test` is included so deptry
+# and creosote can resolve the project's own test-only imports. creosote needs
+# the installed distributions to map import names, which the lock runner provides.
+[tool.tox.env.deps]
+commands = [
+  [
+    "deptry",
+    ".",
+  ],
+  [
+    "creosote",
+    "--deps-file",
+    "pyproject.toml",
+    "--section",
+    "project.dependencies",
+    # Without this creosote skips imports inside functions, so a dependency used
+    # only through a lazy import (the worker's uvloop) is reported as unused.
+    "--include-deferred",
+  ],
+]
+dependency_groups = ["deps", "test"]
+description = "Check dependency hygiene (deptry, creosote)"
+runner = "uv-venv-lock-runner"
+
+
+[tool.tox.env.prek]
+commands = [["prek", "run", "--all-files"]]
+dependency_groups = ["prek"]
+description = "Run prek hooks"
+# The hooks that need the project call `uv run --locked`, which syncs it (and the
+# groups they name) into this env through the runner's UV_PROJECT_ENVIRONMENT;
+# installing the wheel here too would only be swapped for that install each run.
+package = "skip"
+runner = "uv-venv-lock-runner"
+
 
 [tool.djlint]
 profile = "jinja"

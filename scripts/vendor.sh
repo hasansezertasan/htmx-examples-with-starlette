@@ -1,12 +1,12 @@
 #!/bin/sh
 # Copy the front-end files the app loads from node_modules into the package.
-# Run `npm ci` first, or use `make vendor`, which does both.
+# Run `npm ci` first, or use `mise run vendor`, which does both.
 set -eu
 
 cd "$(dirname "$0")/.."
 
 SOURCE="node_modules"
-TARGET="src/app/static/vendor"
+TARGET="src/htmx_examples_with_starlette/static/vendor"
 # Copy into a staging folder and swap it in at the end, so a failed copy
 # never leaves the served folder half-filled.
 STAGE="$TARGET.tmp"

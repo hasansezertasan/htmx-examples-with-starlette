@@ -12,8 +12,8 @@ from starlette.responses import PlainTextResponse, Response
 from starlette.routing import Route
 from starlette.testclient import TestClient
 
-from app.logger import logger
-from app.middlewares.htmx_logging import HTMXLoggingMiddleware
+from htmx_examples_with_starlette.logger import logger
+from htmx_examples_with_starlette.middlewares.htmx_logging import HTMXLoggingMiddleware
 from tests.conftest import HTMX_HEADERS
 
 ALL_HEADERS = {

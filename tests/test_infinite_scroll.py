@@ -7,8 +7,8 @@ import types
 import pytest
 from starlette.testclient import TestClient
 
-from app.main import app
-from app.routers import infinite_scroll
+from htmx_examples_with_starlette.main import app
+from htmx_examples_with_starlette.routers import infinite_scroll
 from tests.conftest import HTMX_HEADERS
 
 ROW_RE = re.compile(r"<tr[ >]")

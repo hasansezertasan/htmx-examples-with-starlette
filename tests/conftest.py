@@ -7,26 +7,30 @@ import importlib
 import pkgutil
 import types
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from starlette.testclient import TestClient
 
-import app.routers
-from app.main import app as asgi_app
+import htmx_examples_with_starlette.routers
+from htmx_examples_with_starlette.main import app as asgi_app
 
 #: Header htmx sends with every request it makes.
 HTMX_HEADERS = {"HX-Request": "true"}
 
 ROUTER_MODULES = [
-    importlib.import_module(f"app.routers.{info.name}")
-    for info in pkgutil.iter_modules(app.routers.__path__)
+    importlib.import_module(f"htmx_examples_with_starlette.routers.{info.name}")
+    for info in pkgutil.iter_modules(htmx_examples_with_starlette.routers.__path__)
 ]
 
 
 @pytest.fixture
 def client() -> Iterator[TestClient]:
-    """Return a test client for the whole application."""
+    """Return a test client for the whole application.
+
+    Yields:
+        A client that runs the app's lifespan.
+    """
     with TestClient(asgi_app) as test_client:
         yield test_client
 
@@ -53,7 +57,7 @@ def _restore(snapshot: tuple[object, Any]) -> object:
         container.update(restored)
         return container
     if isinstance(container, list):
-        container[:] = [_restore(child) for child in children]
+        cast("list[object]", container)[:] = [_restore(child) for child in children]
         return container
     return children
 
