@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [dependency-groups]
+lint = ["mypy>=2.5.0"]
 test = ["pytest>=8.1.1,<10.0.0"]
 
 [tool.hatch.build]

@@ -1,15 +1,11 @@
 [tools]
 npm = "latest"
-actionlint = "1.7.12"
 markdownlint-cli2 = "0.17.2"
-"pipx:mypy" = "latest"
 "pipx:vulture" = "2.16"
 prek = "0.6.1"
-shellcheck = "0.10.0"
 taplo = "0.9.3"
 uv = "0.7.2"
 xc = "0.8.5"
-yamlfmt = "0.16.0"
 yamllint = "1.37.1"
 
 [tasks.docker]

@@ -52,10 +52,32 @@ repo = "https://github.com/crate-ci/typos"
 rev = "v1.53.0"
 hooks = [{ id = "typos" }]
 
-# markdown-toc has no hook repository, so prek installs it from npm here.
+[[repos]]
+repo = "https://github.com/rhysd/actionlint"
+rev = "v1.7.12"
+hooks = [{ id = "actionlint" }]
+
+[[repos]]
+repo = "https://github.com/shellcheck-py/shellcheck-py"
+rev = "v0.12.0.1"
+hooks = [{ id = "shellcheck" }]
+
+[[repos]]
+repo = "https://github.com/google/yamlfmt"
+rev = "v0.21.0"
+# yamlfmt doesn't look in .config/ on its own, so pass its config.
+hooks = [{ id = "yamlfmt", args = ["-conf", ".config/.yamlfmt.yml"] }]
+
+# Hooks without a hook repository: mypy, and markdown-toc, which prek
+# installs from npm.
 [[repos]]
 repo = "local"
 hooks = [
+  # mypy runs in the project venv so it sees the real dependencies' types;
+  # the lint dependency group pins its version.
+  { id = "mypy", name = "mypy", entry = "uv run --group test --group lint mypy src tests", language = "system", types = [
+    "python",
+  ], pass_filenames = false },
   { id = "markdown-toc", name = "markdown-toc", entry = "markdown-toc -i --bullets -", language = "node", additional_dependencies = [
     "markdown-toc@1.2.0",
   ], files = "^README\\.md$" },
