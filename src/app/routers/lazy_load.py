@@ -1,6 +1,6 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
-"""Root Routes."""
+"""Lazy Loading Example Routes."""
 
 import asyncio
 import random
@@ -9,7 +9,6 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse
 from starlette.routing import Route, Router
 
-from app.config import basedir
 from app.templates import templates
 
 
@@ -21,7 +20,7 @@ async def index(request: Request) -> HTMLResponse:
 
 
 async def graph(request: Request) -> HTMLResponse:
-    """Returns the index page."""
+    """Returns the lazily loaded graph after a simulated delay."""
     await asyncio.sleep(random.randint(1, 3))
     return templates.TemplateResponse(
         request, "lazy-load/partials/content.html", {"request": request}

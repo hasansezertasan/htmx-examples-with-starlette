@@ -1,6 +1,6 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
-"""Root Routes."""
+"""Custom Confirm Click Example Routes."""
 
 from asgi_htmx import HtmxDetails, HtmxRequest
 from starlette.requests import Request
@@ -18,7 +18,7 @@ async def index(request: Request) -> HTMLResponse:
 
 
 async def confirmed(request: HtmxRequest) -> HTMLResponse:
-    """Returns the confirmed page."""
+    """Returns the message shown after the user confirms."""
     return PlainTextResponse("I'm clicked!")
 
 

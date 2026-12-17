@@ -1,6 +1,6 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
-"""Root Routes."""
+"""Dialogs Example Routes."""
 
 from asgi_htmx import HtmxDetails, HtmxRequest
 from starlette.requests import Request
@@ -18,7 +18,7 @@ async def index(request: Request) -> HTMLResponse:
 
 
 async def submit(request: HtmxRequest) -> HTMLResponse:
-    """Returns the submit page."""
+    """Returns the text the user entered in the prompt."""
     htmx: HtmxDetails = request.scope["htmx"]
     return PlainTextResponse(f"User entered <i>{htmx.prompt}</i>")
 

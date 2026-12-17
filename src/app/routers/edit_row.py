@@ -1,6 +1,6 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
-"""Delete Row Example Routes."""
+"""Edit Row Example Routes."""
 
 from asgi_htmx import HtmxRequest
 from starlette.exceptions import HTTPException
@@ -44,7 +44,7 @@ async def index(request: HtmxRequest) -> HTMLResponse:
 
 
 async def contacts(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the contact data."""
+    """Returns the page with the contacts table."""
     return templates.TemplateResponse(
         request,
         "edit-row/index.html",

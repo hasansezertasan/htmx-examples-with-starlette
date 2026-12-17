@@ -1,6 +1,6 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
-"""Click To Edit Example Routes."""
+"""Inline Validation Example Routes."""
 
 import regex
 from asgi_htmx import HtmxRequest
@@ -12,19 +12,19 @@ from app.templates import templates
 
 
 async def index(request: HtmxRequest) -> HTMLResponse:
-    """Redirects to the contact page."""
+    """Redirects to the contact form page."""
     return RedirectResponse(url=request.url_for("inline-validation:contact"))
 
 
 async def contact(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the contact data."""
+    """Returns the contact form page."""
     return templates.TemplateResponse(
         request, "inline-validation/index.html", {"request": request}
     )
 
 
 async def email(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the email data."""
+    """Validates the email field and returns it with any error."""
     form = await request.form()
     email = form.get("email", "")
     email_error: str = None

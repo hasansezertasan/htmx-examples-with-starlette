@@ -1,6 +1,6 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
-"""`hx-swap` Routes."""
+"""`hx-swap="afterend"` Example Routes."""
 
 import random
 
@@ -19,7 +19,7 @@ async def index(request: Request) -> HTMLResponse:
 
 
 async def content(request: Request) -> HTMLResponse:
-    """Returns the modal page."""
+    """Returns the content to swap in, with a random number."""
     random_number = random.randint(1, 100)
     return templates.TemplateResponse(
         request,
