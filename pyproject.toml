@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [dependency-groups]
+lint = ["mypy>=2.5.0"]
 test = ["pytest>=8.1.1,<10.0.0"]
 
 [tool.hatch.build]
@@ -87,5 +88,3 @@ profile = "jinja"
 format_css = true
 format_js = true
 extension = ".html"
-# Match .editorconfig. The djlint the prek hook pins (v1.36.4) doesn't read it.
-indent = 2

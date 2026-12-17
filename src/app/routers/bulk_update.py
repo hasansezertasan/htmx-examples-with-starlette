@@ -16,7 +16,7 @@ data = {
 }
 
 
-async def index(request: HtmxRequest) -> HTMLResponse:
+async def index(request: HtmxRequest) -> RedirectResponse:
     """Redirects to the users table."""
     return RedirectResponse(url=request.url_for("bulk-update:users"))
 

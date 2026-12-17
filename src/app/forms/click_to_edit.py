@@ -6,7 +6,7 @@ from starlette_wtf import StarletteForm
 from wtforms import EmailField, StringField
 
 
-class ClickToEdit(StarletteForm):
+class ClickToEdit(StarletteForm):  # type: ignore[misc]  # starlette-wtf is untyped
     """Click To Edit Form."""
 
     first_name = StringField(

@@ -11,7 +11,7 @@ from starlette.routing import Route, Router
 from app.templates import templates
 
 
-async def index(request: HtmxRequest) -> HTMLResponse:
+async def index(request: HtmxRequest) -> RedirectResponse:
     """Redirects to the contact form page."""
     return RedirectResponse(url=request.url_for("inline-validation:contact"))
 
@@ -27,7 +27,7 @@ async def email(request: HtmxRequest) -> HTMLResponse:
     """Validates the email field and returns it with any error."""
     form = await request.form()
     email = form.get("email", "")
-    email_error: str = None
+    email_error: str | None = None
     if not email:
         email_error = "Email is required."
     elif not regex.match(r"[^@]+@[^@]+\.[^@]+", email):

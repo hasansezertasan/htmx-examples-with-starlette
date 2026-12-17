@@ -13,7 +13,7 @@ from app.templates import templates
 data = [{"first_name": "Joe", "last_name": "Blow", "email": "joe@blow.com"}]
 
 
-async def index(request: HtmxRequest) -> HTMLResponse:
+async def index(request: HtmxRequest) -> RedirectResponse:
     """Redirects to the first contact."""
     return RedirectResponse(url=request.url_for("click-to-edit:contact", id=0))
 
@@ -22,7 +22,7 @@ async def index(request: HtmxRequest) -> HTMLResponse:
 EDITABLE_FIELDS = ("first_name", "last_name", "email")
 
 
-def get_contact(request: Request) -> dict:
+def get_contact(request: Request) -> dict[str, str]:
     """Returns the contact named by the id path parameter, or raises a 404."""
     id: int = request.path_params["id"]
     if id >= len(data):
@@ -35,7 +35,7 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
     person = get_contact(request)
     if request.method == "PUT":
         form = await request.form()
-        person.update({key: form[key] for key in EDITABLE_FIELDS if key in form})
+        person.update({key: str(form[key]) for key in EDITABLE_FIELDS if key in form})
     if request.scope["htmx"]:
         return templates.TemplateResponse(
             request,

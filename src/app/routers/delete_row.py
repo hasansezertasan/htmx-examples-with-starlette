@@ -2,6 +2,8 @@
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
 """Delete Row Example Routes."""
 
+from typing import Any
+
 from asgi_htmx import HtmxRequest
 from starlette.exceptions import HTTPException
 from starlette.responses import HTMLResponse, RedirectResponse, Response
@@ -9,7 +11,7 @@ from starlette.routing import Route, Router
 
 from app.templates import templates
 
-items = [
+items: list[dict[str, Any]] = [
     {
         "id": 0,
         "name": "Joe Smith",
@@ -37,15 +39,15 @@ items = [
 ]
 
 
-async def index(request: HtmxRequest) -> HTMLResponse:
+async def index(request: HtmxRequest) -> RedirectResponse:
     """Redirects to the contacts table."""
     return RedirectResponse(url=request.url_for("delete-row:contact", id=0))
 
 
-async def contacts(request: HtmxRequest) -> HTMLResponse:
+async def contacts(request: HtmxRequest) -> Response:
     """Returns the contacts table; an htmx DELETE removes the contact instead."""
     if request.scope["htmx"] and request.method == "DELETE":
-        id: int = request.path_params.get("id")
+        id: int = request.path_params["id"]
         item = next((item for item in items if item["id"] == id), None)
         if item is None:
             raise HTTPException(status_code=404)

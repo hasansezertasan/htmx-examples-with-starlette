@@ -18,7 +18,6 @@ The examples on the official HTMX site implemented using Starlette.
   - [`upgrade`](#upgrade)
   - [`lint`](#lint)
   - [`format`](#format)
-  - [`hooks`](#hooks)
   - [`test`](#test)
   - [`build`](#build)
   - [`run`](#run)
@@ -102,16 +101,10 @@ prek update
 
 Requires: install
 
-Run the linters.
+Run every [prek](https://prek.j178.dev) hook on every file. The hooks are configured in `prek.toml`.
 
 ```bash
-typos
-markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
-ruff check --no-fix .
-djlint --lint src/app/templates
-vulture src
-yamllint -c .config/.yamllint.yaml .
-taplo lint
+prek run --all-files
 ```
 
 ### `format`
@@ -121,20 +114,10 @@ Requires: install
 Run the formatters.
 
 ```bash
-ruff format .
-djlint --reformat src/app/templates
-taplo format
-markdown-toc -i README.md --bullets "-"
-```
-
-### `hooks`
-
-Requires: install
-
-Run all Git hooks on every file with [prek](https://prek.j178.dev), which reads `.pre-commit-config.yaml`.
-
-```bash
-prek run --all-files
+prek run ruff-format --all-files
+prek run djlint-reformat-jinja --all-files
+prek run taplo-format --all-files
+prek run markdown-toc --all-files
 ```
 
 ### `test`

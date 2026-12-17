@@ -1,7 +1,6 @@
 # Makefile for project management
 # The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
 .DEFAULT_GOAL:=help
-TEMPLATES_PATH = src/app/templates
 # scripts/vendor.sh writes this marker after copying every file; its age
 # tells make when to copy again.
 VENDOR_FILE = src/app/static/vendor/.complete
@@ -15,9 +14,8 @@ help:
 	@echo "  install             Install dependencies and the Git hooks"
 	@echo "  vendor              Copy the pinned front-end files into src/app/static/vendor"
 	@echo "  delete-node-modules Delete Node Modules"
-	@echo "  lint                Lint the code"
+	@echo "  lint                Run every prek hook on every file"
 	@echo "  format              Format the code"
-	@echo "  hooks               Run all Git hooks on every file"
 	@echo "  test                Run the tests"
 	@echo "  build               Build the sdist and wheel"
 	@echo "  line-count          Count lines of code"
@@ -46,24 +44,16 @@ delete-node-modules:
 
 .PHONY: lint
 lint:
-	typos
-	markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
-	ruff check --no-fix .
-	djlint --lint $(TEMPLATES_PATH)
-	vulture src
-	yamllint -c .config/.yamllint.yaml .
-	taplo lint
+	prek run --all-files
 
 .PHONY: format
+# prek exits non-zero when a hook changes files, which is the point here,
+# so `-` lets make run every formatter.
 format:
-	ruff format .
-	djlint --reformat $(TEMPLATES_PATH)
-	taplo format
-	markdown-toc -i README.md --bullets "-"
-
-.PHONY: hooks
-hooks:
-	prek run --all-files
+	-prek run ruff-format --all-files
+	-prek run djlint-reformat-jinja --all-files
+	-prek run taplo-format --all-files
+	-prek run markdown-toc --all-files
 
 .PHONY: test
 test: $(VENDOR_FILE)

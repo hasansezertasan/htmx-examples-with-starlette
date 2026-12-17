@@ -100,7 +100,9 @@ def test_delete_unknown_id_returns_404(client: TestClient) -> None:
 def test_first_rendered_delete_button_deletes_first_row(client: TestClient) -> None:
     """The delete button of the first row deletes the first row."""
     page = client.get("/delete-row/contact/0").text
-    url = re.search(r'hx-delete="http://testserver([^"]+)"', page).group(1)
+    match = re.search(r'hx-delete="http://testserver([^"]+)"', page)
+    assert match is not None
+    url = match.group(1)
     client.delete(url, headers=HTMX_HEADERS)
     assert delete_row.items[0]["name"] == "Angie MacDowell"
     assert len(delete_row.items) == 3

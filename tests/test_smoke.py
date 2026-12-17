@@ -2,14 +2,14 @@
 """Every GET route renders, as a full page and as an htmx partial."""
 
 import pytest
-from starlette.routing import Mount, Route
+from starlette.routing import BaseRoute, Mount, Route
 from starlette.testclient import TestClient
 
 from app.main import app
 from tests.conftest import HTMX_HEADERS
 
 
-def _get_paths(routes: list, prefix: str = "") -> list[str]:
+def _get_paths(routes: list[BaseRoute], prefix: str = "") -> list[str]:
     paths = []
     for route in routes:
         if isinstance(route, Mount):
@@ -17,6 +17,7 @@ def _get_paths(routes: list, prefix: str = "") -> list[str]:
                 paths += _get_paths(route.routes, prefix + route.path)
         elif (
             isinstance(route, Route)
+            and route.methods is not None
             and "GET" in route.methods
             and "{" not in route.path
         ):
