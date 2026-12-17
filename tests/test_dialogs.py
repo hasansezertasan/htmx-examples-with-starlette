@@ -42,17 +42,18 @@ def test_submit_echoes_prompt_with_spaces(client: TestClient) -> None:
 
 
 def test_submit_without_prompt_header(client: TestClient) -> None:
-    """Without a prompt the route reports that no value was entered."""
+    """Without a prompt header the entered text is empty."""
     response = client.post(SUBMIT, headers=HTMX_HEADERS)
     assert response.status_code == 200
-    assert response.text == "User entered <i>None</i>"
+    assert response.text == "User entered <i></i>"
 
 
 def test_submit_with_empty_prompt(client: TestClient) -> None:
-    """An empty prompt is treated like a missing one."""
+    """An empty prompt gives the same answer as a missing one."""
+    missing = client.post(SUBMIT, headers=HTMX_HEADERS)
     response = client.post(SUBMIT, headers={**HTMX_HEADERS, "HX-Prompt": ""})
     assert response.status_code == 200
-    assert response.text.startswith("User entered <i>")
+    assert response.text == missing.text
 
 
 def test_submit_without_hx_request_header_still_reads_prompt(
@@ -64,11 +65,12 @@ def test_submit_without_hx_request_header_still_reads_prompt(
     assert response.text == "User entered <i>hello</i>"
 
 
-def test_submit_does_not_escape_prompt(client: TestClient) -> None:
-    """The prompt is returned as-is, markup included (plain text response)."""
-    response = client.post(SUBMIT, headers={**HTMX_HEADERS, "HX-Prompt": "<b>x</b>"})
-    assert "<b>x</b>" in response.text
-    assert "&lt;" not in response.text
+def test_submit_escapes_prompt(client: TestClient) -> None:
+    """Markup in the prompt is escaped, since htmx inserts the answer as HTML."""
+    response = client.post(
+        SUBMIT, headers={**HTMX_HEADERS, "HX-Prompt": "<img src=x onerror=alert(1)>"}
+    )
+    assert response.text == "User entered <i>&lt;img src=x onerror=alert(1)&gt;</i>"
 
 
 def test_submit_rejects_get(client: TestClient) -> None:

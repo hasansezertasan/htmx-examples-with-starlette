@@ -1,6 +1,7 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 """Shared fixtures for the HTMX example tests."""
 
+import asyncio
 import copy
 import importlib
 import pkgutil
@@ -53,5 +54,7 @@ def _no_sleep(monkeypatch: pytest.MonkeyPatch) -> None:
         return None
 
     for module in ROUTER_MODULES:
+        if any(value is asyncio.sleep for value in vars(module).values()):
+            pytest.fail(f"{module.__name__} imports sleep directly; call asyncio.sleep")
         if hasattr(module, "asyncio"):
             monkeypatch.setattr(module, "asyncio", types.SimpleNamespace(sleep=sleep))

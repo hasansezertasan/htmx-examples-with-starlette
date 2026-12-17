@@ -24,12 +24,12 @@ def generate_contact():
 
 
 async def index(request: HtmxRequest) -> HTMLResponse:
-    """Redirects to the contact page."""
+    """Redirects to the first page of contacts."""
     return RedirectResponse(url=request.url_for("click-to-load:contacts", page=1))
 
 
 async def contacts(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the user data."""
+    """Returns a page of random contacts, as table rows for htmx requests."""
     page: int = request.path_params.get("page", 1)
     next_page = page + 1
     items = [generate_contact() for _ in range(10)]

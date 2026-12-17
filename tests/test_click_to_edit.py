@@ -124,16 +124,16 @@ def test_non_integer_id_is_not_found(client: TestClient) -> None:
 
 
 def test_unknown_contact_id_returns_404(client: TestClient) -> None:
-    """An unknown contact id should be reported as not found."""
+    """An unknown contact id is reported as not found."""
     assert client.get("/click-to-edit/contact/99").status_code == 404
 
 
 def test_unknown_contact_id_edit_returns_404(client: TestClient) -> None:
-    """Editing an unknown contact id should be reported as not found."""
+    """Editing an unknown contact id is reported as not found."""
     assert client.get("/click-to-edit/contact/99/edit").status_code == 404
 
 
 def test_unknown_contact_id_put_returns_404(client: TestClient) -> None:
-    """Saving an unknown contact id should be reported as not found."""
+    """Saving an unknown contact id is reported as not found."""
     response = client.put("/click-to-edit/contact/99", data=NEW_VALUES)
     assert response.status_code == 404

@@ -65,6 +65,9 @@ def test_index_loads_static_assets(client: TestClient) -> None:
     assert "/static/vendor/htmx/htmx.js" in text
     assert "/static/vendor/picocss/pico.classless.min.css" in text
     assert client.get("/static/vendor/htmx/htmx.js").status_code == 200
+    assert (
+        client.get("/static/vendor/picocss/pico.classless.min.css").status_code == 200
+    )
 
 
 def test_index_with_htmx_header_returns_full_page(client: TestClient) -> None:

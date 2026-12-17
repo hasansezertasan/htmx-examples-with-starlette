@@ -14,38 +14,45 @@ data = [{"first_name": "Joe", "last_name": "Blow", "email": "joe@blow.com"}]
 
 
 async def index(request: HtmxRequest) -> HTMLResponse:
-    """Redirects to the contact page."""
+    """Redirects to the first contact."""
     return RedirectResponse(url=request.url_for("click-to-edit:contact", id=0))
 
 
-async def contact(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the contact data."""
-    id: int = request.path_params.get("id", 0)
-    if not 0 <= id < len(data):
+#: Fields the edit form sends; anything else in a PUT is ignored.
+EDITABLE_FIELDS = ("first_name", "last_name", "email")
+
+
+def get_contact(request: Request) -> dict:
+    """Returns the contact named by the id path parameter, or raises a 404."""
+    id: int = request.path_params["id"]
+    if id >= len(data):
         raise HTTPException(status_code=404)
+    return data[id]
+
+
+async def contact(request: HtmxRequest) -> HTMLResponse:
+    """Returns the contact, after saving the edit form on PUT."""
+    person = get_contact(request)
     if request.method == "PUT":
         form = await request.form()
-        data[id].update(form)
+        person.update({key: form[key] for key in EDITABLE_FIELDS if key in form})
     if request.scope["htmx"]:
         return templates.TemplateResponse(
             request,
             "click-to-edit/partials/content.html",
-            {"request": request, "data": data[id]},
+            {"request": request, "data": person},
         )
     return templates.TemplateResponse(
-        request, "click-to-edit/index.html", {"request": request, "data": data[id]}
+        request, "click-to-edit/index.html", {"request": request, "data": person}
     )
 
 
 async def edit(request: Request) -> HTMLResponse:
-    """Returns a template response with a form to edit the contact data."""
-    id: int = request.path_params.get("id", 0)
-    if not 0 <= id < len(data):
-        raise HTTPException(status_code=404)
+    """Returns a form to edit the contact."""
     return templates.TemplateResponse(
         request,
         "click-to-edit/partials/form.html",
-        {"request": request, "data": data[id]},
+        {"request": request, "data": get_contact(request)},
     )
 
 

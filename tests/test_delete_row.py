@@ -92,13 +92,13 @@ def test_non_integer_id_is_not_found(client: TestClient) -> None:
 
 
 def test_delete_unknown_id_returns_404(client: TestClient) -> None:
-    """Deleting an unknown row should be reported as not found."""
+    """Deleting an unknown row is reported as not found."""
     response = client.delete("/delete-row/contact/99", headers=HTMX_HEADERS)
     assert response.status_code == 404
 
 
 def test_first_rendered_delete_button_deletes_first_row(client: TestClient) -> None:
-    """The delete button of the first row should delete the first row."""
+    """The delete button of the first row deletes the first row."""
     page = client.get("/delete-row/contact/0").text
     url = re.search(r'hx-delete="http://testserver([^"]+)"', page).group(1)
     client.delete(url, headers=HTMX_HEADERS)
@@ -107,7 +107,7 @@ def test_first_rendered_delete_button_deletes_first_row(client: TestClient) -> N
 
 
 def test_last_rendered_delete_button_deletes_last_row(client: TestClient) -> None:
-    """The delete button of the last row should delete the last row."""
+    """The delete button of the last row deletes the last row."""
     page = client.get("/delete-row/contact/0").text
     url = re.findall(r'hx-delete="http://testserver([^"]+)"', page)[-1]
     response = client.delete(url, headers=HTMX_HEADERS)
@@ -125,3 +125,14 @@ def test_rendered_delete_buttons_keep_working_after_a_delete(
         assert client.delete(url, headers=HTMX_HEADERS).status_code == 200
     assert client.delete(urls[-1], headers=HTMX_HEADERS).status_code == 200
     assert [item["name"] for item in delete_row.items] == ["Fuqua Tarkenton"]
+
+
+def test_deleting_the_same_row_twice(client: TestClient) -> None:
+    """A second delete of a row, as from a stale page, is a 404 and changes nothing."""
+    assert (
+        client.delete("/delete-row/contact/0", headers=HTMX_HEADERS).status_code == 200
+    )
+    assert (
+        client.delete("/delete-row/contact/0", headers=HTMX_HEADERS).status_code == 404
+    )
+    assert len(delete_row.items) == 3

@@ -38,12 +38,12 @@ items = [
 
 
 async def index(request: HtmxRequest) -> HTMLResponse:
-    """Redirects to the contact page."""
+    """Redirects to the contacts table."""
     return RedirectResponse(url=request.url_for("delete-row:contact", id=0))
 
 
 async def contacts(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the user data."""
+    """Returns the contacts table; an htmx DELETE removes the contact instead."""
     if request.scope["htmx"] and request.method == "DELETE":
         id: int = request.path_params.get("id")
         item = next((item for item in items if item["id"] == id), None)

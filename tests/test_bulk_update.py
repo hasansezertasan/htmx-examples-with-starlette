@@ -89,13 +89,13 @@ def test_htmx_post_activates_everyone(client: TestClient) -> None:
 
 
 def test_htmx_post_ignores_unrelated_and_unknown_fields(client: TestClient) -> None:
-    """Fields without the active: prefix are ignored by the count."""
+    """Unrelated fields and unknown users are left out of the count."""
     response = client.post(
         URL,
         headers=HTMX_HEADERS,
         data={"other": "x", "active:nobody@nowhere.org": "on"},
     )
-    assert "Activated 1 and deactivated 3 users" in response.text
+    assert "Activated 0 and deactivated 4 users" in response.text
     assert "nobody@nowhere.org" not in bulk_update.data
     assert {user["status"] for user in bulk_update.data.values()} == {"inactive"}
 

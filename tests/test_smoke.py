@@ -26,9 +26,9 @@ def _get_paths(routes: list, prefix: str = "") -> list[str]:
 
 @pytest.mark.parametrize("path", _get_paths(app.routes))
 @pytest.mark.parametrize("headers", [{}, HTMX_HEADERS], ids=["page", "htmx"])
-def test_get_route_does_not_fail(
+def test_get_route_renders(
     client: TestClient, path: str, headers: dict[str, str]
 ) -> None:
-    """A GET without path parameters never answers with a server error."""
+    """A GET without path parameters renders, following any redirect."""
     response = client.get(path, headers=headers)
-    assert response.status_code < 500
+    assert response.status_code == 200

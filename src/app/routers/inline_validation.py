@@ -17,7 +17,7 @@ async def index(request: HtmxRequest) -> HTMLResponse:
 
 
 async def contact(request: HtmxRequest) -> HTMLResponse:
-    """Returns the contact form page."""
+    """Returns the contact form page, for GET and POST alike."""
     return templates.TemplateResponse(
         request, "inline-validation/index.html", {"request": request}
     )

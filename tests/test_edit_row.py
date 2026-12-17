@@ -178,13 +178,13 @@ def test_unsupported_methods_return_405(
 
 @pytest.mark.parametrize("method", ["get", "put"])
 def test_contact_unknown_id_is_404(client: TestClient, method: str) -> None:
-    """An unknown contact id should be a 404, not a server error."""
+    """An unknown contact id is a 404, not a server error."""
     response = getattr(client, method)(f"{PREFIX}/contact/{UNKNOWN_ID}")
     assert response.status_code == 404
 
 
 def test_edit_unknown_id_is_404(client: TestClient) -> None:
-    """An unknown contact id on the edit route should be a 404."""
+    """An unknown contact id on the edit route is a 404."""
     response = client.get(f"{PREFIX}/contact/{UNKNOWN_ID}/edit")
     assert response.status_code == 404
 

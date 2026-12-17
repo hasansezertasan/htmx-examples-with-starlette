@@ -145,8 +145,9 @@ def test_route_names(client: TestClient) -> None:
     assert app.url_path_for("inline-validation:email") == EMAIL_URL
 
 
-def test_email_field_missing() -> None:
-    """A request without the email field is handled gracefully."""
-    with TestClient(app, raise_server_exceptions=False) as client:
-        response = client.post(EMAIL_URL, data={}, headers=HTMX_HEADERS)
-    assert response.status_code < 500
+def test_email_field_missing(client: TestClient) -> None:
+    """A request without the email field is treated like an empty email."""
+    response = client.post(EMAIL_URL, data={}, headers=HTMX_HEADERS)
+    assert response.status_code == 200
+    assert "Email is required." in response.text
+    assert 'aria-invalid="true"' in response.text

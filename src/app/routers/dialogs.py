@@ -2,6 +2,8 @@
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
 """Dialogs Example Routes."""
 
+import html
+
 from asgi_htmx import HtmxDetails, HtmxRequest
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, PlainTextResponse
@@ -18,9 +20,9 @@ async def index(request: Request) -> HTMLResponse:
 
 
 async def submit(request: HtmxRequest) -> HTMLResponse:
-    """Returns the text the user entered in the prompt."""
+    """Returns the text the user entered in the prompt, escaped."""
     htmx: HtmxDetails = request.scope["htmx"]
-    return PlainTextResponse(f"User entered <i>{htmx.prompt}</i>")
+    return PlainTextResponse(f"User entered <i>{html.escape(htmx.prompt or '')}</i>")
 
 
 router = Router(

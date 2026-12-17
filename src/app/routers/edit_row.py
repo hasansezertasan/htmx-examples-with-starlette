@@ -39,7 +39,7 @@ items = [
 
 
 async def index(request: HtmxRequest) -> HTMLResponse:
-    """Redirects to the contact page."""
+    """Redirects to the contacts table."""
     return RedirectResponse(url=request.url_for("edit-row:contacts"))
 
 
@@ -78,7 +78,7 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
 
 
 async def edit(request: Request) -> HTMLResponse:
-    """Returns a template response with a form to edit the contact data."""
+    """Returns a form to edit the contact."""
     return templates.TemplateResponse(
         request,
         "edit-row/partials/form.html",

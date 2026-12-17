@@ -17,17 +17,17 @@ data = {
 
 
 async def index(request: HtmxRequest) -> HTMLResponse:
-    """Redirects to the contact page."""
+    """Redirects to the users table."""
     return RedirectResponse(url=request.url_for("bulk-update:users"))
 
 
 async def users(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the user data."""
+    """Returns the users table; an htmx POST saves the statuses and returns a summary."""
     if request.scope["htmx"] and request.method == "POST":
         form = await request.form()
-        activated = [key for key in form if key.startswith("active:")]
+        activated = [key for key in data if f"active:{key}" in form]
         for key, value in data.items():
-            value["status"] = "active" if f"active:{key}" in activated else "inactive"
+            value["status"] = "active" if key in activated else "inactive"
         return templates.TemplateResponse(
             request,
             "bulk-update/partials/message.html",
