@@ -2,8 +2,9 @@
 # The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
 .DEFAULT_GOAL:=help
 TEMPLATES_PATH = src/app/templates
-# Any file scripts/vendor.sh copies; its age tells make when to copy again.
-VENDOR_FILE = src/app/static/vendor/htmx/htmx.js
+# scripts/vendor.sh writes this marker after copying every file; its age
+# tells make when to copy again.
+VENDOR_FILE = src/app/static/vendor/.complete
 
 .PHONY: help
 help:

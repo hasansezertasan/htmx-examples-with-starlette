@@ -480,3 +480,4 @@ tmbootpicker.efi
 
 # Copied from node_modules by `make vendor`
 src/app/static/vendor/
+src/app/static/vendor.tmp/
