@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Swap using `hx-swap="beforeend"`</title>
+  <title>Swap using `hx-swap="beforeend"`</title>
 {% endblock head %}
 {% block content %}
-    <section id="example">
-        <hgroup>
-            <h2>
-                Swap using <code>hx-swap="beforeend"</code>
-            </h2>
-            <p>Insert the response after the last child of the target element.</p>
-        </hgroup>
-        <button type="button"
-                hx-get="{{ url_for('hx-swap-beforeend:content') }}"
-                hx-target="#target"
-                hx-swap="beforeend">
-            <span>Click Me</span>
-        </button>
-        <ul id="target">
-        </ul>
-    </section>
+  <section id="example">
+    <hgroup>
+      <h2>
+        Swap using <code>hx-swap="beforeend"</code>
+      </h2>
+      <p>Insert the response after the last child of the target element.</p>
+    </hgroup>
+    <button type="button"
+            hx-get="{{ url_for('hx-swap-beforeend:content') }}"
+            hx-target="#target"
+            hx-swap="beforeend">
+      <span>Click Me</span>
+    </button>
+    <ul id="target">
+    </ul>
+  </section>
 {% endblock content %}

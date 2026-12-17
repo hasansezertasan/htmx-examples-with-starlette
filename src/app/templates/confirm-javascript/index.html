@@ -1,29 +1,29 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Confirm - Vanilla JS, hx-confirm</title>
-    <script src="{{ url_for('static', path='vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
+  <title>Confirm - Vanilla JS, hx-confirm</title>
+  <script src="{{ url_for('static', path='vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
 {% endblock head %}
 {% block content %}
-    <section id="example">
-        <hgroup>
-            <h2>Confirm - Vanilla JS, hx-confirm</h2>
-            <p>Confirm - Vanilla JS, hx-confirm</p>
-        </hgroup>
-        <div>
-            <button type="button"
-                    hx-get="{{ url_for('confirm-javascript:confirmed') }}"
-                    hx-confirm="Some confirm text here">Click Me</button>
-        </div>
-    </section>
-    <script>
-        document.addEventListener("htmx:confirm", function(e) {
-            e.preventDefault()
-            Swal.fire({
-                title: "Proceed?",
-                text: `I ask you... ${e.detail.question}`
-            }).then(function(result) {
-                if (result.isConfirmed) e.detail.issueRequest(true) // use true to skip window.confirm
-            })
-        })
-    </script>
+  <section id="example">
+    <hgroup>
+      <h2>Confirm - Vanilla JS, hx-confirm</h2>
+      <p>Confirm - Vanilla JS, hx-confirm</p>
+    </hgroup>
+    <div>
+      <button type="button"
+              hx-get="{{ url_for('confirm-javascript:confirmed') }}"
+              hx-confirm="Some confirm text here">Click Me</button>
+    </div>
+  </section>
+  <script>
+      document.addEventListener("htmx:confirm", function(e) {
+          e.preventDefault()
+          Swal.fire({
+              title: "Proceed?",
+              text: `I ask you... ${e.detail.question}`
+          }).then(function(result) {
+              if (result.isConfirmed) e.detail.issueRequest(true) // use true to skip window.confirm
+          })
+      })
+  </script>
 {% endblock content %}

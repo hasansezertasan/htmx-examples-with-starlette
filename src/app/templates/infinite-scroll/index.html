@@ -1,25 +1,25 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Infinite Scroll</title>
+  <title>Infinite Scroll</title>
 {% endblock head %}
 {% block content %}
-    <section id="example">
-        <hgroup>
-            <h2>Infinite Scroll</h2>
-            <p>Infinite Scroll</p>
-        </hgroup>
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>ID</th>
-                </tr>
-            </thead>
-            <tbody id="tbody">
-                {% include "infinite-scroll/partials/content.html" %}
-            </tbody>
-        </table>
-        <article class="htmx-indicator" aria-busy="true"></article>
-    </section>
+  <section id="example">
+    <hgroup>
+      <h2>Infinite Scroll</h2>
+      <p>Infinite Scroll</p>
+    </hgroup>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>ID</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        {% include "infinite-scroll/partials/content.html" %}
+      </tbody>
+    </table>
+    <article class="htmx-indicator" aria-busy="true"></article>
+  </section>
 {% endblock content %}
