@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Click to Edit</title>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>Click to Edit</h2>
+            <p>Click to Edit</p>
+        </hgroup>
+        {% include "click-to-edit/partials/content.html" %}
+    </section>
+{% endblock content %}

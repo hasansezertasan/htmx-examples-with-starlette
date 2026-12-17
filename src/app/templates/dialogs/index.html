@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Dialogs - Browser</title>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>Dialogs - Browser</h2>
+            <p>Dialogs - Browser</p>
+        </hgroup>
+        <div>
+            <button type="button"
+                    hx-post="{{ url_for('dialogs:submit') }}"
+                    hx-prompt="Enter a string"
+                    hx-confirm="Are you sure?"
+                    hx-target="#response">Prompt Submission</button>
+            <p id="response"></p>
+        </div>
+    </section>
+{% endblock content %}

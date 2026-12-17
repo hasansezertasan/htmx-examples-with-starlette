@@ -1,7 +1,10 @@
 # Makefile for project management
-.DEFAULT_GOAL:=all
-SOURCE_BASE_PATH = node_modules
-TARGET_BASE_PATH = app/static/vendor
+# The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
+.DEFAULT_GOAL:=help
+TEMPLATES_PATH = src/app/templates
+# scripts/vendor.sh writes this marker after copying every file; its age
+# tells make when to copy again.
+VENDOR_FILE = src/app/static/vendor/.complete
 
 .PHONY: help
 help:
@@ -9,13 +12,14 @@ help:
 	@echo ""
 	@echo "Commands:"
 	@echo "  help                Show this help message"
-	@echo "  install             Install dependencies"
-	@echo "  copy-vendor         Copy vendor files"
-	@echo "  delete-vendor       Delete vendor files"
+	@echo "  install             Install dependencies and the Git hooks"
+	@echo "  vendor              Copy the pinned front-end files into src/app/static/vendor"
 	@echo "  delete-node-modules Delete Node Modules"
 	@echo "  lint                Lint the code"
 	@echo "  format              Format the code"
-	@echo "  test                Run tests"
+	@echo "  hooks               Run all Git hooks on every file"
+	@echo "  test                Run the tests"
+	@echo "  build               Build the sdist and wheel"
 	@echo "  line-count          Count lines of code"
 	@echo "  clean-cache-files   Clean cache files"
 	@echo "  run                 Run the application"
@@ -24,39 +28,17 @@ help:
 .PHONY: install
 install:
 	@echo "Installing Python dependencies..."
-	poetry shell
-	poetry lock
-	poetry install
-	@echo "Installing Node dependencies..."
-	npm install
+	uv sync --all-groups
+	@echo "Installing the Git hooks..."
+	prek install
 
-.PHONY: copy-vendor
-copy-vendor:
-	@echo "Copying PicoCSS..."
-	mkdir -p $(TARGET_BASE_PATH)/picocss
-	cp -a $(SOURCE_BASE_PATH)/@picocss/pico/css/. $(TARGET_BASE_PATH)/picocss
-	@echo "Copying HTMX..."
-	mkdir -p $(TARGET_BASE_PATH)/htmx
-	cp -a $(SOURCE_BASE_PATH)/htmx.org/dist/. $(TARGET_BASE_PATH)/htmx
-	@echo "Copying hx-take..."
-	mkdir -p $(TARGET_BASE_PATH)/hx-take
-	cp -a $(SOURCE_BASE_PATH)/hx-take/dist/. $(TARGET_BASE_PATH)/hx-take
-	@echo "Copying hyperscript..."
-	mkdir -p $(TARGET_BASE_PATH)/hyperscript
-	cp -a $(SOURCE_BASE_PATH)/hyperscript.org/dist/. $(TARGET_BASE_PATH)/hyperscript
-	@echo "Copying sortablejs..."
-	mkdir -p $(TARGET_BASE_PATH)/sortablejs
-	cp -a $(SOURCE_BASE_PATH)/sortablejs/. $(TARGET_BASE_PATH)/sortablejs
-	@echo "Copying sweetalert2..."
-	mkdir -p $(TARGET_BASE_PATH)/sweetalert2
-	cp -a $(SOURCE_BASE_PATH)/sweetalert2/dist/. $(TARGET_BASE_PATH)/sweetalert2
-	@echo "Copying uikit..."
-	mkdir -p $(TARGET_BASE_PATH)/uikit
-	cp -a $(SOURCE_BASE_PATH)/uikit/dist/. $(TARGET_BASE_PATH)/uikit
+.PHONY: vendor
+vendor:
+	npm ci --ignore-scripts
+	sh scripts/vendor.sh
 
-.PHONY: delete-vendor
-delete-vendor:
-	rm -rf starlette_admin/statics/vendor
+$(VENDOR_FILE): package-lock.json scripts/vendor.sh
+	$(MAKE) vendor
 
 .PHONY: delete-node-modules
 delete-node-modules:
@@ -64,27 +46,41 @@ delete-node-modules:
 
 .PHONY: lint
 lint:
-	ruff check .
-	djlint --lint .
-	codespell .
+	typos
+	markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
+	ruff check --no-fix .
+	djlint --lint $(TEMPLATES_PATH)
+	vulture src
+	yamllint -c .config/.yamllint.yaml .
+	taplo lint
 
 .PHONY: format
 format:
 	ruff format .
-	djlint --reformat .
+	djlint --reformat $(TEMPLATES_PATH)
+	taplo format
+	markdown-toc -i README.md --bullets "-"
+
+.PHONY: hooks
+hooks:
+	prek run --all-files
 
 .PHONY: test
-test:
-	pytest -v -s tests
+test: $(VENDOR_FILE)
+	uv run --group test pytest
+
+.PHONY: build
+build: $(VENDOR_FILE)
+	uv build
 
 .PHONY: line-count
 line-count:
-	pygount --format=summary --folders-to-skip=vendor,node_modules .
+	uvx pygount --format=summary --folders-to-skip=vendor,node_modules .
 
 .PHONY: clean-cache-files
 clean-cache-files:
-	frenchmaid clean
+	uvx frenchmaid clean
 
 .PHONY: run
-run:
-	uvicorn app.main:app --port 8000 --reload
+run: $(VENDOR_FILE)
+	uv run uvicorn app.main:app --port 8000 --reload

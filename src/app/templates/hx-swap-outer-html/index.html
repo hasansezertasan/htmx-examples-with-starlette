@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Swap using `hx-swap="outerHTML"`</title>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>
+                Swap using <code>hx-swap="outerHTML"</code>
+            </h2>
+            <p>Replace the entire target element with the response.</p>
+        </hgroup>
+        <div>
+            <article hx-get="{{ url_for('hx-swap-outer-html:content') }}"
+                     hx-trigger="click"
+                     hx-swap="outerHTML">
+                <span>Click Me</span>
+            </article>
+        </div>
+    </section>
+{% endblock content %}

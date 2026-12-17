@@ -4,6 +4,28 @@ The examples on the official HTMX site implemented using Starlette.
 
 ---
 
+## Table of Contents
+
+<!-- toc -->
+
+- [Motivation](#motivation)
+- [Examples](#examples)
+- [Third Party](#third-party)
+- [Tasks](#tasks)
+  - [`setup`](#setup)
+  - [`install`](#install)
+  - [`vendor`](#vendor)
+  - [`upgrade`](#upgrade)
+  - [`lint`](#lint)
+  - [`format`](#format)
+  - [`hooks`](#hooks)
+  - [`test`](#test)
+  - [`build`](#build)
+  - [`run`](#run)
+  - [`clean`](#clean)
+
+<!-- tocstop -->
+
 ## Motivation
 
 I want to learn and use HTMX.
@@ -33,106 +55,111 @@ This project uses the following third-party libraries:
 
 The commands below can also be executed using the [xc task runner](https://xcfile.dev/), which combines the usage instructions with the actual commands. Simply run `xc`, it will popup an interactive menu with all available tasks.
 
+The tools come from `.config/mise.toml`, so keep [mise](https://mise.jdx.dev/) activated in your shell.
+
 ### `setup`
 
-Setup the development environment.
+Install the tools.
 
 ```bash
-brew install uv
+mise install
 ```
 
 ### `install`
 
-Install the dependencies.
+Requires: setup
+
+Install the dependencies and the Git hooks.
 
 run: once
 
 ```bash
 uv sync --all-groups
-uv run pre-commit install
+prek install
+```
+
+### `vendor`
+
+Copy the front-end files pinned in `package.json` into `src/app/static/vendor`. The folder is git-ignored, and the app, the tests and the build need it.
+
+```bash
+npm ci --ignore-scripts
+sh scripts/vendor.sh
 ```
 
 ### `upgrade`
 
-Requires: Install
+Requires: install
 
 Upgrade the dependencies.
 
 ```bash
 uv lock --upgrade
-uv run pre-commit autoupdate
+prek update
 ```
 
 ### `lint`
 
-Requires: Install
+Requires: install
 
-Run the linter.
+Run the linters.
 
 ```bash
 typos
-markdown-toc -i README.md --bullets "-"
-markdownlint-cli2 .
-ruff check . --fix
+markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
+ruff check --no-fix .
+djlint --lint src/app/templates
 vulture src
-yamllint .
-actionlint
+yamllint -c .config/.yamllint.yaml .
 taplo lint
 ```
 
 ### `format`
 
-Requires: Install
+Requires: install
 
-Run the formatter.
+Run the formatters.
 
 ```bash
-uv run ruff format .
+ruff format .
+djlint --reformat src/app/templates
 taplo format
+markdown-toc -i README.md --bullets "-"
 ```
 
-### `pre-commit`
+### `hooks`
 
-Requires: Install
+Requires: install
 
-Run the formatter.
-
-```bash
-uv run pre-commit run --all-files
-```
-
-### `manual-test`
-
-Run the manual test.
+Run all Git hooks on every file with [prek](https://prek.j178.dev), which reads `.pre-commit-config.yaml`.
 
 ```bash
-uv pip install -e .
-uv run makefile-parser tests/Makefile.sample > output.json
+prek run --all-files
 ```
 
 ### `test`
 
-Requires: Install
+Requires: vendor
 
-Run the tests.
+Run the tests. Some tests fetch the vendored files.
 
 ```bash
-uv run pytest
+uv run --group test pytest
 ```
 
-### `ci`
+### `build`
 
-Requires: install, lint, format, test
+Requires: vendor
 
-Run the tests.
+Build the sdist and wheel. They ship `src/app/static/vendor`, so copy it first.
 
 ```bash
-echo "Running CI..."
+uv build
 ```
 
 ### `run`
 
-Requires: Install
+Requires: vendor
 
 Run the server.
 

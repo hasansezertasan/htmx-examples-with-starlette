@@ -1,0 +1,10 @@
+---
+# Prose lines in the README are long on purpose.
+config:
+  MD013: false
+
+# Third-party and generated files.
+ignores:
+  - .venv/**
+  - node_modules/**
+  - src/app/static/vendor/**

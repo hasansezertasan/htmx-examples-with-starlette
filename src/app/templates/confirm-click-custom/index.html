@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Confirm - Click+Custom Event</title>
+    <script src="{{ url_for('static', path='vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
+{% endblock head %}
+{% block content %}
+    <section id="example">
+        <hgroup>
+            <h2>Confirm - Click+Custom Event</h2>
+            <p>Confirm - Click+Custom Event</p>
+        </hgroup>
+        <div>
+            <button type="button"
+                    hx-get="{{ url_for('confirm-click-custom:confirmed') }}"
+                    hx-trigger="confirmed"
+                    onClick="Swal.fire({title: 'Confirm', text:'Do you want to continue?'}).then((result)=>{ if(result.isConfirmed){ htmx.trigger(this, 'confirmed'); } })">
+                Click Me
+            </button>
+        </div>
+    </section>
+{% endblock content %}
