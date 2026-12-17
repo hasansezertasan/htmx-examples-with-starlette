@@ -122,7 +122,7 @@ Run the formatters.
 prek run ruff-format --all-files
 prek run djlint-reformat-jinja --all-files
 taplo format
-markdown-toc -i README.md --bullets "-"
+prek run markdown-toc --all-files
 ```
 
 ### `hooks`
