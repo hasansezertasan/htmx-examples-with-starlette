@@ -12,12 +12,13 @@ help:
 	@echo "Commands:"
 	@echo "  help                Show this help message"
 	@echo "  install             Install dependencies and the pre-commit hooks"
-	@echo "  copy-vendor         Copy vendor files"
+	@echo "  copy-vendor         Copy vendor files from node_modules (run install first)"
 	@echo "  delete-vendor       Delete vendor files"
 	@echo "  delete-node-modules Delete Node Modules"
 	@echo "  lint                Lint the code"
 	@echo "  format              Format the code"
 	@echo "  test                Run the tests"
+	@echo "  build               Build the sdist and wheel"
 	@echo "  line-count          Count lines of code"
 	@echo "  clean-cache-files   Clean cache files"
 	@echo "  run                 Run the application"
@@ -67,17 +68,26 @@ delete-node-modules:
 .PHONY: lint
 lint:
 	typos
-	ruff check .
+	markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
+	ruff check --no-fix .
 	djlint --lint $(TEMPLATES_PATH)
+	vulture src
+	yamllint -c .config/.yamllint.yaml .
+	taplo lint
 
 .PHONY: format
 format:
 	ruff format .
 	djlint --reformat $(TEMPLATES_PATH)
+	taplo format
 
 .PHONY: test
-test:
+test: copy-vendor
 	uv run --group test pytest
+
+.PHONY: build
+build: copy-vendor
+	uv build
 
 .PHONY: line-count
 line-count:
@@ -88,5 +98,5 @@ clean-cache-files:
 	uvx frenchmaid clean
 
 .PHONY: run
-run:
+run: copy-vendor
 	uv run uvicorn app.main:app --port 8000 --reload

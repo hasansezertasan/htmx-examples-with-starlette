@@ -86,8 +86,8 @@ Run the linters.
 
 ```bash
 typos
-markdownlint-cli2 --config .config/.markdownlint-cli2.yaml .
-ruff check .
+markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
+ruff check --no-fix .
 djlint --lint src/app/templates
 vulture src
 yamllint -c .config/.yamllint.yaml .
@@ -118,12 +118,22 @@ pre-commit run --all-files
 
 ### `test`
 
-Requires: install
+Requires: vendor
 
-Run the tests.
+Run the tests. One test fetches the vendored htmx and Pico CSS files.
 
 ```bash
 uv run --group test pytest
+```
+
+### `build`
+
+Requires: vendor
+
+Build the sdist and wheel. They ship `src/app/static/vendor`, so copy it first.
+
+```bash
+uv build
 ```
 
 ### `run`
