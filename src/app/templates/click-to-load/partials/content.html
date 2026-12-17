@@ -1,21 +1,21 @@
 {% import 'macros/static.html' as static with context %}
 {% for item in items %}
-    <tr>
-        <td>{{ item.name }}</td>
-        <td>{{ item.email }}</td>
-        <td>{{ item.id }}</td>
-    </tr>
+  <tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.email }}</td>
+    <td>{{ item.id }}</td>
+  </tr>
 {% endfor %}
 <tr id="replaceMe">
-    <td colspan="3">
-        <button type="submit"
-                hx-get="{{ url_for('click-to-load:contacts', page=next_page) }}"
-                hx-target="#replaceMe"
-                hx-swap="outerHTML">
-            Load More Agents...
-            <img alt="Loading"
-                 class="htmx-indicator"
-                 src="{{ static.get_url(path='img/bars.svg') }}">
-        </button>
-    </td>
+  <td colspan="3">
+    <button type="submit"
+            hx-get="{{ url_for('click-to-load:contacts', page=next_page) }}"
+            hx-target="#replaceMe"
+            hx-swap="outerHTML">
+      Load More Agents...
+      <img alt="Loading"
+           class="htmx-indicator"
+           src="{{ static.get_url(path='img/bars.svg') }}">
+    </button>
+  </td>
 </tr>

@@ -24,6 +24,10 @@ repos:
         name: End of file fixer
       - id: trailing-whitespace
         name: Trailing whitespace
+      - id: mixed-line-ending
+        name: Mixed line ending
+        # cobo keeps the lone CR in macOS patterns like Icon\r; normalizing it breaks the checksum.
+        exclude: ^\.gitignore$
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.11.8
     hooks:

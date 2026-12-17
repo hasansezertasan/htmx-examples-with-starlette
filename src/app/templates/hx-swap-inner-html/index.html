@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Swap using `hx-swap="innerHTML"`</title>
+  <title>Swap using `hx-swap="innerHTML"`</title>
 {% endblock head %}
 {% block content %}
-    <section id="example">
-        <hgroup>
-            <h2>
-                Swap using <code>hx-swap="innerHTML"</code>
-            </h2>
-            <p>Replace the inner html of the target element.</p>
-        </hgroup>
-        <div>
-            <article hx-get="{{ url_for('hx-swap-inner-html:content') }}"
-                     hx-trigger="click"
-                     hx-swap="innerHTML">
-                <span>Click Me</span>
-            </article>
-        </div>
-    </section>
+  <section id="example">
+    <hgroup>
+      <h2>
+        Swap using <code>hx-swap="innerHTML"</code>
+      </h2>
+      <p>Replace the inner html of the target element.</p>
+    </hgroup>
+    <div>
+      <article hx-get="{{ url_for('hx-swap-inner-html:content') }}"
+               hx-trigger="click"
+               hx-swap="innerHTML">
+        <span>Click Me</span>
+      </article>
+    </div>
+  </section>
 {% endblock content %}

@@ -1,27 +1,27 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Lazy Load</title>
-    <style>
-        .htmx-settling img {
-            opacity: 0;
-        }
+  <title>Lazy Load</title>
+  <style>
+      .htmx-settling img {
+          opacity: 0;
+      }
 
-        img {
-            transition: opacity 300ms ease-in;
-        }
-    </style>
+      img {
+          transition: opacity 300ms ease-in;
+      }
+  </style>
 {% endblock head %}
 {% block content %}
-    <section id="example">
-        <hgroup>
-            <h2>Lazy Load</h2>
-            <p>Lazy Load</p>
-        </hgroup>
-        <div hx-get="{{ url_for('lazy-load:graph') }}" hx-trigger="load">
-            <img alt="Result loading..."
-                 class="htmx-indicator"
-                 width="150"
-                 src="{{ static.get_url(path='img/bars.svg') }}" />
-        </div>
-    </section>
+  <section id="example">
+    <hgroup>
+      <h2>Lazy Load</h2>
+      <p>Lazy Load</p>
+    </hgroup>
+    <div hx-get="{{ url_for('lazy-load:graph') }}" hx-trigger="load">
+      <img alt="Result loading..."
+           class="htmx-indicator"
+           width="150"
+           src="{{ static.get_url(path='img/bars.svg') }}" />
+    </div>
+  </section>
 {% endblock content %}

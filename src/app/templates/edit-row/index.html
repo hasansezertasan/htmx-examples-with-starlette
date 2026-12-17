@@ -1,27 +1,27 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Edit Row</title>
-    <script src="{{ url_for('static', path='vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
+  <title>Edit Row</title>
+  <script src="{{ url_for('static', path='vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
 {% endblock head %}
 {% block content %}
-    <section id="example">
-        <hgroup>
-            <h2>Edit Row</h2>
-            <p>Edit Row</p>
-        </hgroup>
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody hx-target="closest tr" hx-swap="outerHTML">
-                {% for item in items %}
-                    {% include "edit-row/partials/content.html" %}
-                {% endfor %}
-            </tbody>
-        </table>
-    </section>
+  <section id="example">
+    <hgroup>
+      <h2>Edit Row</h2>
+      <p>Edit Row</p>
+    </hgroup>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody hx-target="closest tr" hx-swap="outerHTML">
+        {% for item in items %}
+          {% include "edit-row/partials/content.html" %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
 {% endblock content %}

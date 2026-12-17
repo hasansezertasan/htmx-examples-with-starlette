@@ -1,16 +1,16 @@
 {% set last_item = items.pop() %}
 {% for item in items %}
-    <tr>
-        <td>{{ item.name }}</td>
-        <td>{{ item.email }}</td>
-        <td>{{ item.id }}</td>
-    </tr>
+  <tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.email }}</td>
+    <td>{{ item.id }}</td>
+  </tr>
 {% endfor %}
 <tr hx-get="{{ url_for('infinite-scroll:contacts', page=next_page) }}"
     hx-trigger="revealed"
     hx-swap="afterend"
     hx-indicator=".htmx-indicator">
-    <td>{{ last_item.name }}</td>
-    <td>{{ last_item.email }}</td>
-    <td>{{ last_item.id }}</td>
+  <td>{{ last_item.name }}</td>
+  <td>{{ last_item.email }}</td>
+  <td>{{ last_item.id }}</td>
 </tr>
