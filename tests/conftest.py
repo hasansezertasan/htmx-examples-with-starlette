@@ -7,6 +7,7 @@ import importlib
 import pkgutil
 import types
 from collections.abc import Iterator
+from typing import Any
 
 import pytest
 from starlette.testclient import TestClient
@@ -30,7 +31,7 @@ def client() -> Iterator[TestClient]:
         yield test_client
 
 
-def _snapshot(value: object) -> tuple[object, object]:
+def _snapshot(value: object) -> tuple[object, Any]:
     """Record a value and, for dicts and lists, the objects inside it."""
     if isinstance(value, dict):
         return value, {key: _snapshot(item) for key, item in value.items()}
@@ -39,7 +40,7 @@ def _snapshot(value: object) -> tuple[object, object]:
     return None, copy.deepcopy(value)
 
 
-def _restore(snapshot: tuple[object, object]) -> object:
+def _restore(snapshot: tuple[object, Any]) -> object:
     """Put a snapshot back in place, keeping every dict and list object.
 
     Tests parametrized with router data hold the original objects, so a

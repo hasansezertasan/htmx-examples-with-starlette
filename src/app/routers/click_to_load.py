@@ -12,7 +12,7 @@ from starlette.routing import Route, Router
 from app.templates import templates
 
 
-def generate_contact():
+def generate_contact() -> dict[str, str]:
     """Generates a random contact."""
     possible = "ABCDEFG0123456789"
     return {
@@ -23,7 +23,7 @@ def generate_contact():
     }
 
 
-async def index(request: HtmxRequest) -> HTMLResponse:
+async def index(request: HtmxRequest) -> RedirectResponse:
     """Redirects to the first page of contacts."""
     return RedirectResponse(url=request.url_for("click-to-load:contacts", page=1))
 

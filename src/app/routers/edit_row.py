@@ -2,6 +2,8 @@
 # Copyright (C) 2024 <hasansezertasan@gmail.com>
 """Edit Row Example Routes."""
 
+from typing import Any
+
 from asgi_htmx import HtmxRequest
 from starlette.exceptions import HTTPException
 from starlette.requests import Request
@@ -10,7 +12,7 @@ from starlette.routing import Route, Router
 
 from app.templates import templates
 
-items = [
+items: list[dict[str, Any]] = [
     {
         "id": 0,
         "name": "Joe Smith",
@@ -38,7 +40,7 @@ items = [
 ]
 
 
-async def index(request: HtmxRequest) -> HTMLResponse:
+async def index(request: HtmxRequest) -> RedirectResponse:
     """Redirects to the contacts table."""
     return RedirectResponse(url=request.url_for("edit-row:contacts"))
 
@@ -56,7 +58,7 @@ async def contacts(request: HtmxRequest) -> HTMLResponse:
 EDITABLE_FIELDS = ("name", "email")
 
 
-def get_item(id: int) -> dict:
+def get_item(id: int) -> dict[str, Any]:
     """Returns the contact with the given id, or raises a 404."""
     for item in items:
         if item["id"] == id:

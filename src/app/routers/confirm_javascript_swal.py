@@ -17,7 +17,7 @@ async def index(request: Request) -> HTMLResponse:
     )
 
 
-async def confirmed(request: HtmxRequest) -> HTMLResponse:
+async def confirmed(request: HtmxRequest) -> PlainTextResponse:
     """Returns the message shown after the user confirms."""
     return PlainTextResponse("I'm clicked!")
 
