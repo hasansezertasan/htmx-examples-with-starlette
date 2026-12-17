@@ -19,7 +19,7 @@
       </thead>
       <tbody hx-target="closest tr" hx-swap="outerHTML">
         {% for item in items %}
-          {% include "edit-row/partials/content.html" %}
+          {{ render_partial("edit-row/partials/content.html", request=request, item=item) }}
         {% endfor %}
       </tbody>
     </table>

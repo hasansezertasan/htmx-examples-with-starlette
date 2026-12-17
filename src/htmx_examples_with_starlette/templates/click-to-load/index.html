@@ -17,7 +17,7 @@
         </tr>
       </thead>
       <tbody id="tbody">
-        {% include "click-to-load/partials/content.html" %}
+        {{ render_partial("click-to-load/partials/content.html", request=request, items=items, next_page=next_page) }}
       </tbody>
     </table>
   </section>

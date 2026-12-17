@@ -8,6 +8,6 @@
       <h2>Click to Edit</h2>
       <p>Click to Edit</p>
     </hgroup>
-    {% include "click-to-edit/partials/content.html" %}
+    {{ render_partial("click-to-edit/partials/content.html", request=request, data=data) }}
   </section>
 {% endblock content %}

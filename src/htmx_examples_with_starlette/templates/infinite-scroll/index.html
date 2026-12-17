@@ -17,7 +17,7 @@
         </tr>
       </thead>
       <tbody id="tbody">
-        {% include "infinite-scroll/partials/content.html" %}
+        {{ render_partial("infinite-scroll/partials/content.html", request=request, items=items, next_page=next_page) }}
       </tbody>
     </table>
     <article class="htmx-indicator" aria-busy="true"></article>

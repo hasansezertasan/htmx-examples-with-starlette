@@ -18,6 +18,6 @@
       <h2>Bulk Update</h2>
       <p>Bulk Update</p>
     </hgroup>
-    {% include "bulk-update/partials/form.html" %}
+    {{ render_partial("bulk-update/partials/form.html", request=request, data=data) }}
   </section>
 {% endblock content %}
