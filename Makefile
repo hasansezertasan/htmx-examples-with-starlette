@@ -80,6 +80,7 @@ format:
 	ruff format .
 	djlint --reformat $(TEMPLATES_PATH)
 	taplo format
+	markdown-toc -i README.md --bullets "-"
 
 .PHONY: test
 test: copy-vendor

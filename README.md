@@ -4,6 +4,28 @@ The examples on the official HTMX site implemented using Starlette.
 
 ---
 
+## Table of Contents
+
+<!-- toc -->
+
+- [Motivation](#motivation)
+- [Examples](#examples)
+- [Third Party](#third-party)
+- [Tasks](#tasks)
+  - [`setup`](#setup)
+  - [`install`](#install)
+  - [`vendor`](#vendor)
+  - [`upgrade`](#upgrade)
+  - [`lint`](#lint)
+  - [`format`](#format)
+  - [`pre-commit`](#pre-commit)
+  - [`test`](#test)
+  - [`build`](#build)
+  - [`run`](#run)
+  - [`clean`](#clean)
+
+<!-- tocstop -->
+
 ## Motivation
 
 I want to learn and use HTMX.
@@ -104,6 +126,7 @@ Run the formatters.
 ruff format .
 djlint --reformat src/app/templates
 taplo format
+markdown-toc -i README.md --bullets "-"
 ```
 
 ### `pre-commit`
