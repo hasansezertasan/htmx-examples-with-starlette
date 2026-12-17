@@ -131,6 +131,10 @@ cache-keys = [
   { file = "pyproject.toml" },
   { git = { commit = true, tags = true } },
 ]
+# semgrep (the `sast` group) pins mcp==1.29.0, which carries GHSA-qx49-fqc8-xw99.
+# semgrep's scan does not use the affected MCP OAuth client; drop this once
+# semgrep ships a fixed pin.
+override-dependencies = ["mcp>=1.30.0,<2"]
 package = true
 trusted-publishing = "always"
 
@@ -263,6 +267,8 @@ paths = ["src", "tests"]
 extend_exclude = [
 ]
 known_first_party = ["htmx_examples_with_starlette"]
+# uvicorn serves the app from the command line (`mise run run`); nothing imports it.
+per_rule_ignores = { DEP002 = ["uvicorn"] }
 
 
 [tool.slotscheck]
