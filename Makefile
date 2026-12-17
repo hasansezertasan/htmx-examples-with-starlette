@@ -14,9 +14,8 @@ help:
 	@echo "  install             Install dependencies and the Git hooks"
 	@echo "  vendor              Copy the pinned front-end files into src/app/static/vendor"
 	@echo "  delete-node-modules Delete Node Modules"
-	@echo "  lint                Lint the code"
+	@echo "  lint                Run every prek hook on every file"
 	@echo "  format              Format the code"
-	@echo "  hooks               Run all Git hooks on every file"
 	@echo "  test                Run the tests"
 	@echo "  build               Build the sdist and wheel"
 	@echo "  line-count          Count lines of code"
@@ -55,10 +54,6 @@ format:
 	-prek run djlint-reformat-jinja --all-files
 	-prek run taplo-format --all-files
 	-prek run markdown-toc --all-files
-
-.PHONY: hooks
-hooks:
-	prek run --all-files
 
 .PHONY: test
 test: $(VENDOR_FILE)

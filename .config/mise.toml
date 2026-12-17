@@ -3,6 +3,3 @@ npm = "latest"
 prek = "0.6.1"
 uv = "0.7.2"
 xc = "0.8.5"
-
-[tasks.docker]
-run = "docker run --pull=always -it --rm --entrypoint bash jdxcode/mise:latest"
