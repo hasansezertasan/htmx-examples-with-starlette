@@ -27,7 +27,7 @@ dependencies = [
 test = ["pytest>=8.1.1,<10.0.0"]
 
 [tool.hatch.build]
-# `make copy-vendor` fills this git-ignored folder; ship it in the sdist and wheel.
+# `make vendor` fills this git-ignored folder; ship it in the sdist and wheel.
 artifacts = ["src/app/static/vendor/"]
 
 # The project name doesn't match the package, so point hatchling at it.

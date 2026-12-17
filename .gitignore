@@ -477,5 +477,6 @@ tmbootpicker.efi
 
 # Project-specific
 .vscode/
-# Copied from node_modules by `make copy-vendor`
+
+# Copied from node_modules by `make vendor`
 src/app/static/vendor/

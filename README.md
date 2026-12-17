@@ -75,18 +75,16 @@ run: once
 
 ```bash
 uv sync --all-groups
-npm install
 prek install
 ```
 
 ### `vendor`
 
-Requires: install
-
-Copy the frontend libraries from `node_modules` into `src/app/static/vendor`.
+Copy the front-end files pinned in `package.json` into `src/app/static/vendor`. The folder is git-ignored, and the app, the tests and the build need it.
 
 ```bash
-make copy-vendor
+npm ci --ignore-scripts
+sh scripts/vendor.sh
 ```
 
 ### `upgrade`

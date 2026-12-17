@@ -1,9 +1,9 @@
 # Makefile for project management
 # The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
 .DEFAULT_GOAL:=help
-SOURCE_BASE_PATH = node_modules
-TARGET_BASE_PATH = src/app/static/vendor
 TEMPLATES_PATH = src/app/templates
+# Any file scripts/vendor.sh copies; its age tells make when to copy again.
+VENDOR_FILE = src/app/static/vendor/htmx/htmx.js
 
 .PHONY: help
 help:
@@ -12,8 +12,7 @@ help:
 	@echo "Commands:"
 	@echo "  help                Show this help message"
 	@echo "  install             Install dependencies and the Git hooks"
-	@echo "  copy-vendor         Copy vendor files from node_modules (run install first)"
-	@echo "  delete-vendor       Delete vendor files"
+	@echo "  vendor              Copy the pinned front-end files into src/app/static/vendor"
 	@echo "  delete-node-modules Delete Node Modules"
 	@echo "  lint                Lint the code"
 	@echo "  format              Format the code"
@@ -29,38 +28,16 @@ help:
 install:
 	@echo "Installing Python dependencies..."
 	uv sync --all-groups
-	@echo "Installing Node dependencies..."
-	npm install
 	@echo "Installing the Git hooks..."
 	prek install
 
-.PHONY: copy-vendor
-copy-vendor:
-	@echo "Copying PicoCSS..."
-	mkdir -p $(TARGET_BASE_PATH)/picocss
-	cp -a $(SOURCE_BASE_PATH)/@picocss/pico/css/. $(TARGET_BASE_PATH)/picocss
-	@echo "Copying HTMX..."
-	mkdir -p $(TARGET_BASE_PATH)/htmx
-	cp -a $(SOURCE_BASE_PATH)/htmx.org/dist/. $(TARGET_BASE_PATH)/htmx
-	@echo "Copying hx-take..."
-	mkdir -p $(TARGET_BASE_PATH)/hx-take
-	cp -a $(SOURCE_BASE_PATH)/hx-take/dist/. $(TARGET_BASE_PATH)/hx-take
-	@echo "Copying hyperscript..."
-	mkdir -p $(TARGET_BASE_PATH)/hyperscript
-	cp -a $(SOURCE_BASE_PATH)/hyperscript.org/dist/. $(TARGET_BASE_PATH)/hyperscript
-	@echo "Copying sortablejs..."
-	mkdir -p $(TARGET_BASE_PATH)/sortablejs
-	cp -a $(SOURCE_BASE_PATH)/sortablejs/. $(TARGET_BASE_PATH)/sortablejs
-	@echo "Copying sweetalert2..."
-	mkdir -p $(TARGET_BASE_PATH)/sweetalert2
-	cp -a $(SOURCE_BASE_PATH)/sweetalert2/dist/. $(TARGET_BASE_PATH)/sweetalert2
-	@echo "Copying uikit..."
-	mkdir -p $(TARGET_BASE_PATH)/uikit
-	cp -a $(SOURCE_BASE_PATH)/uikit/dist/. $(TARGET_BASE_PATH)/uikit
+.PHONY: vendor
+vendor:
+	npm ci --ignore-scripts
+	sh scripts/vendor.sh
 
-.PHONY: delete-vendor
-delete-vendor:
-	rm -rf $(TARGET_BASE_PATH)
+$(VENDOR_FILE): package-lock.json scripts/vendor.sh
+	$(MAKE) vendor
 
 .PHONY: delete-node-modules
 delete-node-modules:
@@ -88,11 +65,11 @@ hooks:
 	prek run --all-files
 
 .PHONY: test
-test: copy-vendor
+test: $(VENDOR_FILE)
 	uv run --group test pytest
 
 .PHONY: build
-build: copy-vendor
+build: $(VENDOR_FILE)
 	uv build
 
 .PHONY: line-count
@@ -104,5 +81,5 @@ clean-cache-files:
 	uvx frenchmaid clean
 
 .PHONY: run
-run: copy-vendor
+run: $(VENDOR_FILE)
 	uv run uvicorn app.main:app --port 8000 --reload
