@@ -1,5 +1,6 @@
 # Makefile for project management
-# The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
+# mise installs prek, uv, npm and xc from .config/mise.toml: run `mise install` once and keep
+# mise activated. The linters and formatters are prek hooks in prek.toml.
 .DEFAULT_GOAL:=help
 # scripts/vendor.sh writes this marker after copying every file; its age
 # tells make when to copy again.
