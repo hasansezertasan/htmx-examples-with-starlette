@@ -18,7 +18,7 @@ The examples on the official HTMX site implemented using Starlette.
   - [`upgrade`](#upgrade)
   - [`lint`](#lint)
   - [`format`](#format)
-  - [`pre-commit`](#pre-commit)
+  - [`hooks`](#hooks)
   - [`test`](#test)
   - [`build`](#build)
   - [`run`](#run)
@@ -69,14 +69,14 @@ mise install
 
 Requires: setup
 
-Install the dependencies and the pre-commit hooks.
+Install the dependencies and the Git hooks.
 
 run: once
 
 ```bash
 uv sync --all-groups
 npm install
-pre-commit install
+prek install
 ```
 
 ### `vendor`
@@ -97,7 +97,7 @@ Upgrade the dependencies.
 
 ```bash
 uv lock --upgrade
-pre-commit autoupdate
+prek update
 ```
 
 ### `lint`
@@ -129,14 +129,14 @@ taplo format
 markdown-toc -i README.md --bullets "-"
 ```
 
-### `pre-commit`
+### `hooks`
 
 Requires: install
 
-Run all pre-commit hooks.
+Run all Git hooks on every file with [prek](https://prek.j178.dev), which reads `.pre-commit-config.yaml`.
 
 ```bash
-pre-commit run --all-files
+prek run --all-files
 ```
 
 ### `test`

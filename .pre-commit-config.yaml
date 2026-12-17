@@ -1,5 +1,5 @@
 ---
-# See https://pre-commit.com for more information
+# Run by prek (https://prek.j178.dev), which reads the pre-commit format.
 # See https://pre-commit.com/hooks.html for more hooks
 exclude: ^(\.git|\.hg|\.mypy_cache|\.nox|\.tox|\.venv|_build|buck-out|build|dist|alembic)/
 default_stages: [pre-commit, pre-push]

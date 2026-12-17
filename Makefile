@@ -11,12 +11,13 @@ help:
 	@echo ""
 	@echo "Commands:"
 	@echo "  help                Show this help message"
-	@echo "  install             Install dependencies and the pre-commit hooks"
+	@echo "  install             Install dependencies and the Git hooks"
 	@echo "  copy-vendor         Copy vendor files from node_modules (run install first)"
 	@echo "  delete-vendor       Delete vendor files"
 	@echo "  delete-node-modules Delete Node Modules"
 	@echo "  lint                Lint the code"
 	@echo "  format              Format the code"
+	@echo "  hooks               Run all Git hooks on every file"
 	@echo "  test                Run the tests"
 	@echo "  build               Build the sdist and wheel"
 	@echo "  line-count          Count lines of code"
@@ -30,8 +31,8 @@ install:
 	uv sync --all-groups
 	@echo "Installing Node dependencies..."
 	npm install
-	@echo "Installing the pre-commit hooks..."
-	pre-commit install
+	@echo "Installing the Git hooks..."
+	prek install
 
 .PHONY: copy-vendor
 copy-vendor:
@@ -81,6 +82,10 @@ format:
 	djlint --reformat $(TEMPLATES_PATH)
 	taplo format
 	markdown-toc -i README.md --bullets "-"
+
+.PHONY: hooks
+hooks:
+	prek run --all-files
 
 .PHONY: test
 test: copy-vendor
