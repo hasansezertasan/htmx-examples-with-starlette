@@ -3,6 +3,7 @@
 """Delete Row Example Routes."""
 
 from asgi_htmx import HtmxRequest
+from starlette.exceptions import HTTPException
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, RedirectResponse
 from starlette.routing import Route, Router
@@ -51,35 +52,37 @@ async def contacts(request: HtmxRequest) -> HTMLResponse:
     )
 
 
-async def contact(request: HtmxRequest) -> HTMLResponse:
-    """Returns a template response with the contact data."""
-    id: int = request.path_params.get("id", 0)
-    form = {}
-    if request.method == "PUT":
-        form = await request.form()
+#: Fields the edit form sends; anything else in a PUT is ignored.
+EDITABLE_FIELDS = ("name", "email")
+
+
+def get_item(id: int) -> dict:
+    """Returns the contact with the given id, or raises a 404."""
     for item in items:
         if item["id"] == id:
-            item.update(form)
-            data = item
-            break
+            return item
+    raise HTTPException(status_code=404)
+
+
+async def contact(request: HtmxRequest) -> HTMLResponse:
+    """Returns the contact row, after saving the edit form on PUT."""
+    item = get_item(request.path_params["id"])
+    if request.method == "PUT":
+        form = await request.form()
+        item.update({key: form[key] for key in EDITABLE_FIELDS if key in form})
     return templates.TemplateResponse(
         request,
         "edit-row/partials/content.html",
-        {"request": request, "item": data},
+        {"request": request, "item": item},
     )
 
 
 async def edit(request: Request) -> HTMLResponse:
     """Returns a template response with a form to edit the contact data."""
-    id: int = request.path_params.get("id", 0)
-    for item in items:
-        if item["id"] == id:
-            data = item
-            break
     return templates.TemplateResponse(
         request,
         "edit-row/partials/form.html",
-        {"request": request, "item": data},
+        {"request": request, "item": get_item(request.path_params["id"])},
     )
 
 

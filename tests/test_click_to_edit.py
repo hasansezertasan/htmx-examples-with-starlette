@@ -123,28 +123,16 @@ def test_non_integer_id_is_not_found(client: TestClient) -> None:
     assert client.get("/click-to-edit/contact/abc/edit").status_code == 404
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="unknown contact id raises IndexError (500) instead of returning 404",
-)
 def test_unknown_contact_id_returns_404(client: TestClient) -> None:
     """An unknown contact id should be reported as not found."""
     assert client.get("/click-to-edit/contact/99").status_code == 404
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="unknown contact id raises IndexError (500) instead of returning 404",
-)
 def test_unknown_contact_id_edit_returns_404(client: TestClient) -> None:
     """Editing an unknown contact id should be reported as not found."""
     assert client.get("/click-to-edit/contact/99/edit").status_code == 404
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="unknown contact id raises IndexError (500) instead of returning 404",
-)
 def test_unknown_contact_id_put_returns_404(client: TestClient) -> None:
     """Saving an unknown contact id should be reported as not found."""
     response = client.put("/click-to-edit/contact/99", data=NEW_VALUES)

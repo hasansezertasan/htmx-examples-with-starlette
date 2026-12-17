@@ -91,20 +91,12 @@ def test_non_integer_id_is_not_found(client: TestClient) -> None:
     assert response.status_code == 404
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="unknown row id raises IndexError (500) instead of returning 404",
-)
 def test_delete_unknown_id_returns_404(client: TestClient) -> None:
     """Deleting an unknown row should be reported as not found."""
     response = client.delete("/delete-row/contact/99", headers=HTMX_HEADERS)
     assert response.status_code == 404
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="delete urls use loop.index (1-based) but items are removed 0-based",
-)
 def test_first_rendered_delete_button_deletes_first_row(client: TestClient) -> None:
     """The delete button of the first row should delete the first row."""
     page = client.get("/delete-row/contact/0").text
@@ -114,10 +106,6 @@ def test_first_rendered_delete_button_deletes_first_row(client: TestClient) -> N
     assert len(delete_row.items) == 3
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="last row's delete url is out of range because loop.index is 1-based",
-)
 def test_last_rendered_delete_button_deletes_last_row(client: TestClient) -> None:
     """The delete button of the last row should delete the last row."""
     page = client.get("/delete-row/contact/0").text
@@ -125,3 +113,15 @@ def test_last_rendered_delete_button_deletes_last_row(client: TestClient) -> Non
     response = client.delete(url, headers=HTMX_HEADERS)
     assert response.status_code == 200
     assert "Kim Yee" not in [item["name"] for item in delete_row.items]
+
+
+def test_rendered_delete_buttons_keep_working_after_a_delete(
+    client: TestClient,
+) -> None:
+    """Each button still deletes its own row after earlier rows are gone."""
+    page = client.get("/delete-row/contact/0").text
+    urls = re.findall(r'hx-delete="http://testserver([^"]+)"', page)
+    for url in urls[:2]:
+        assert client.delete(url, headers=HTMX_HEADERS).status_code == 200
+    assert client.delete(urls[-1], headers=HTMX_HEADERS).status_code == 200
+    assert [item["name"] for item in delete_row.items] == ["Fuqua Tarkenton"]

@@ -33,7 +33,7 @@
                         <td>{{ item.status }}</td>
                         <td>
                             <button type="button"
-                                    hx-delete="{{ url_for('delete-row:contact', id=loop.index) }}">Delete</button>
+                                    hx-delete="{{ url_for('delete-row:contact', id=item.id) }}">Delete</button>
                         </td>
                     </tr>
                 {% endfor %}

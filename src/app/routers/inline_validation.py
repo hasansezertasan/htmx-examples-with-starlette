@@ -26,7 +26,7 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
 async def email(request: HtmxRequest) -> HTMLResponse:
     """Returns a template response with the email data."""
     form = await request.form()
-    email = form["email"]
+    email = form.get("email", "")
     email_error: str = None
     if not email:
         email_error = "Email is required."

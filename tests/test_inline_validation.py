@@ -145,11 +145,6 @@ def test_route_names(client: TestClient) -> None:
     assert app.url_path_for("inline-validation:email") == EMAIL_URL
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="email is read with form['email'], so a missing field raises KeyError "
-    "(HTTP 500) instead of a 4xx or a 'required' error",
-)
 def test_email_field_missing() -> None:
     """A request without the email field is handled gracefully."""
     with TestClient(app, raise_server_exceptions=False) as client:

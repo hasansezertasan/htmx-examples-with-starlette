@@ -3,6 +3,7 @@
 """Click To Edit Example Routes."""
 
 from asgi_htmx import HtmxRequest
+from starlette.exceptions import HTTPException
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, RedirectResponse
 from starlette.routing import Route, Router
@@ -20,6 +21,8 @@ async def index(request: HtmxRequest) -> HTMLResponse:
 async def contact(request: HtmxRequest) -> HTMLResponse:
     """Returns a template response with the contact data."""
     id: int = request.path_params.get("id", 0)
+    if not 0 <= id < len(data):
+        raise HTTPException(status_code=404)
     if request.method == "PUT":
         form = await request.form()
         data[id].update(form)
@@ -37,6 +40,8 @@ async def contact(request: HtmxRequest) -> HTMLResponse:
 async def edit(request: Request) -> HTMLResponse:
     """Returns a template response with a form to edit the contact data."""
     id: int = request.path_params.get("id", 0)
+    if not 0 <= id < len(data):
+        raise HTTPException(status_code=404)
     return templates.TemplateResponse(
         request,
         "click-to-edit/partials/form.html",
