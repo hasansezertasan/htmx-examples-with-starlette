@@ -105,10 +105,8 @@ Requires: install
 Run the linters.
 
 ```bash
-typos
+prek run --all-files
 markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
-ruff check --no-fix .
-djlint --lint src/app/templates
 vulture src
 yamllint -c .config/.yamllint.yaml .
 taplo lint
@@ -121,8 +119,8 @@ Requires: install
 Run the formatters.
 
 ```bash
-ruff format .
-djlint --reformat src/app/templates
+prek run ruff-format --all-files
+prek run djlint-reformat-jinja --all-files
 taplo format
 markdown-toc -i README.md --bullets "-"
 ```
@@ -131,7 +129,7 @@ markdown-toc -i README.md --bullets "-"
 
 Requires: install
 
-Run all Git hooks on every file with [prek](https://prek.j178.dev), which reads `.pre-commit-config.yaml`.
+Run all Git hooks on every file with [prek](https://prek.j178.dev). They are configured in `prek.toml`.
 
 ```bash
 prek run --all-files

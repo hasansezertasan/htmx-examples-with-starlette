@@ -87,5 +87,3 @@ profile = "jinja"
 format_css = true
 format_js = true
 extension = ".html"
-# Match .editorconfig. The djlint the prek hook pins (v1.36.4) doesn't read it.
-indent = 2

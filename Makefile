@@ -1,7 +1,6 @@
 # Makefile for project management
 # The tools come from .config/mise.toml: run `mise install` once and keep mise activated.
 .DEFAULT_GOAL:=help
-TEMPLATES_PATH = src/app/templates
 # scripts/vendor.sh writes this marker after copying every file; its age
 # tells make when to copy again.
 VENDOR_FILE = src/app/static/vendor/.complete
@@ -46,18 +45,18 @@ delete-node-modules:
 
 .PHONY: lint
 lint:
-	typos
+	prek run --all-files
 	markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
-	ruff check --no-fix .
-	djlint --lint $(TEMPLATES_PATH)
 	vulture src
 	yamllint -c .config/.yamllint.yaml .
 	taplo lint
 
 .PHONY: format
+# prek exits non-zero when a hook changes files, which is the point here,
+# so `-` lets make run every formatter.
 format:
-	ruff format .
-	djlint --reformat $(TEMPLATES_PATH)
+	-prek run ruff-format --all-files
+	-prek run djlint-reformat-jinja --all-files
 	taplo format
 	markdown-toc -i README.md --bullets "-"
 

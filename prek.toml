@@ -1,0 +1,53 @@
+#:schema https://www.schemastore.org/prek.json
+# Git hooks, run by prek (https://prek.j178.dev).
+default_stages = ["pre-commit", "pre-push"]
+exclude = "^(\\.git|\\.hg|\\.mypy_cache|\\.nox|\\.tox|\\.venv|_build|buck-out|build|dist)/"
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-added-large-files", args = ["--maxkb=1000"] },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "check-json" },
+  { id = "end-of-file-fixer" },
+  { id = "trailing-whitespace" },
+  # .gitignore carries the cobo block, which keeps the lone CR of macOS
+  # patterns like Icon\r; normalizing it would break the block checksum.
+  { id = "mixed-line-ending", exclude = "^\\.gitignore$" },
+]
+
+# ruff and djlint come only from these hooks; `make lint` and `make format`
+# run them through prek, so both always use the same version.
+[[repos]]
+repo = "https://github.com/astral-sh/ruff-pre-commit"
+rev = "v0.17.7"
+hooks = [{ id = "ruff-check" }, { id = "ruff-format" }]
+
+[[repos]]
+repo = "https://github.com/djlint/djLint"
+rev = "v1.54.9"
+# The hooks only match the `jinja` file type, which .html files never get,
+# so they skipped every template; point them at the templates instead.
+hooks = [
+  { id = "djlint-reformat-jinja", args = [
+    "--configuration=pyproject.toml",
+  ], files = "^src/app/templates/.*\\.html$", types_or = [
+    "html",
+  ] },
+  { id = "djlint-jinja", args = [
+    "--configuration=pyproject.toml",
+  ], files = "^src/app/templates/.*\\.html$", types_or = [
+    "html",
+  ] },
+]
+
+[[repos]]
+repo = "https://github.com/python-jsonschema/check-jsonschema"
+rev = "0.40.0"
+hooks = [{ id = "check-github-actions" }]
+
+[[repos]]
+repo = "https://github.com/crate-ci/typos"
+rev = "v1.53.0"
+hooks = [{ id = "typos" }]
