@@ -24,6 +24,8 @@ async def index(request: Request) -> HTMLResponse:
 async def submit(request: HtmxRequest) -> PlainTextResponse:
     """Returns the text the user entered in the prompt, escaped."""
     htmx: HtmxDetails = request.scope["htmx"]
+    # The prompt is escaped with html.escape before it goes into the markup.
+    # nosemgrep
     return PlainTextResponse(f"User entered <i>{html.escape(htmx.prompt or '')}</i>")
 
 
