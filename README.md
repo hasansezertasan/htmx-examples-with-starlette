@@ -106,10 +106,6 @@ Run the linters.
 
 ```bash
 prek run --all-files
-markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
-vulture src
-yamllint -c .config/.yamllint.yaml .
-taplo lint
 ```
 
 ### `format`
@@ -121,7 +117,7 @@ Run the formatters.
 ```bash
 prek run ruff-format --all-files
 prek run djlint-reformat-jinja --all-files
-taplo format
+prek run taplo-format --all-files
 prek run markdown-toc --all-files
 ```
 

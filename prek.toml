@@ -68,6 +68,35 @@ rev = "v0.21.0"
 # yamlfmt doesn't look in .config/ on its own, so pass its config.
 hooks = [{ id = "yamlfmt", args = ["-conf", ".config/.yamlfmt.yml"] }]
 
+[[repos]]
+repo = "https://github.com/DavidAnson/markdownlint-cli2"
+rev = "v0.24.2"
+hooks = [
+  { id = "markdownlint-cli2", args = [
+    "--config",
+    ".config/.markdownlint-cli2.yaml",
+  ] },
+]
+
+[[repos]]
+repo = "https://github.com/jendrikseipp/vulture"
+rev = "v2.16"
+# vulture needs the whole package at once to see what is used.
+hooks = [{ id = "vulture", args = ["src"], pass_filenames = false }]
+
+[[repos]]
+repo = "https://github.com/adrienverge/yamllint"
+rev = "v1.38.0"
+# yamllint doesn't look in .config/ on its own, so pass its config.
+hooks = [{ id = "yamllint", args = ["-c", ".config/.yamllint.yaml"] }]
+
+[[repos]]
+repo = "https://github.com/ComPWA/taplo-pre-commit"
+rev = "v0.9.3"
+# Format only: taplo-lint downloads a schema catalog on every run, and the
+# builtin check-toml hook already checks TOML syntax.
+hooks = [{ id = "taplo-format" }]
+
 # Hooks without a hook repository: mypy, and markdown-toc, which prek
 # installs from npm.
 [[repos]]

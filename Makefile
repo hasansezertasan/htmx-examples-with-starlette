@@ -46,10 +46,6 @@ delete-node-modules:
 .PHONY: lint
 lint:
 	prek run --all-files
-	markdownlint-cli2 --config .config/.markdownlint-cli2.yaml "**/*.md"
-	vulture src
-	yamllint -c .config/.yamllint.yaml .
-	taplo lint
 
 .PHONY: format
 # prek exits non-zero when a hook changes files, which is the point here,
@@ -57,7 +53,7 @@ lint:
 format:
 	-prek run ruff-format --all-files
 	-prek run djlint-reformat-jinja --all-files
-	taplo format
+	-prek run taplo-format --all-files
 	-prek run markdown-toc --all-files
 
 .PHONY: hooks
