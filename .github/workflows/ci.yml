@@ -201,12 +201,15 @@ jobs:
       - name: Restore cache
         if: steps.setup-uv.outputs.cache-hit == 'true'
         run: echo "Cache was restored"
-      - name: Install mise tools
-        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c  # v4.3.0
       - name: Copy the front-end vendor files
         # The app, the tests and the built wheel need the files `scripts/vendor.sh`
         # copies from node_modules into the git-ignored static/vendor folder.
-        run: mise run vendor
+        # The runners ship npm and bash, so this runs without mise, whose
+        # Windows install needs an unzip the runner lacks.
+        shell: bash
+        run: |
+          npm ci --ignore-scripts
+          sh scripts/vendor.sh
       - name: Run the tests
         # `matrix.tox_args` selects the interpreter sweep; the posargs
         # after `--` select this component's marked tests.
