@@ -188,6 +188,8 @@ filterwarnings = [
   "error",
   # Starlette's own testclient still names the deprecated anyio alias.
   "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
+  # starlette-wtf's csrf module still imports typing.ByteString (Python 3.15).
+  "ignore:'typing.ByteString' and 'collections.abc.ByteString' are deprecated:DeprecationWarning",
 ]
 # The project README is the deliberately small Markdown doctest surface. Other
 # Markdown files can use illustrative snippets without becoming pytest inputs.
@@ -685,6 +687,10 @@ commands = [
     # Without this creosote skips imports inside functions, so a dependency used
     # only through a lazy import (the worker's uvloop) is reported as unused.
     "--include-deferred",
+    # uvicorn serves the app from the command line (`mise run run`); nothing
+    # imports it.
+    "--exclude-dep",
+    "uvicorn",
   ],
 ]
 dependency_groups = ["deps", "test"]
