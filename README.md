@@ -54,7 +54,7 @@ This project uses the following third-party libraries:
 
 The commands below can also be executed using the [xc task runner](https://xcfile.dev/), which combines the usage instructions with the actual commands. Simply run `xc`, it will popup an interactive menu with all available tasks.
 
-The tools come from `.config/mise.toml`, so keep [mise](https://mise.jdx.dev/) activated in your shell.
+[mise](https://mise.jdx.dev/) installs prek, uv, npm and xc from `.config/mise.toml`, so keep it activated in your shell. The linters and formatters are prek hooks in `prek.toml`, and prek installs them on first use.
 
 ### `setup`
 
