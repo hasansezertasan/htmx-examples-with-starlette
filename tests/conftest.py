@@ -30,20 +30,45 @@ def client() -> Iterator[TestClient]:
         yield test_client
 
 
+def _snapshot(value: object) -> tuple[object, object]:
+    """Record a value and, for dicts and lists, the objects inside it."""
+    if isinstance(value, dict):
+        return value, {key: _snapshot(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return value, [_snapshot(item) for item in value]
+    return None, copy.deepcopy(value)
+
+
+def _restore(snapshot: tuple[object, object]) -> object:
+    """Put a snapshot back in place, keeping every dict and list object.
+
+    Tests parametrized with router data hold the original objects, so a
+    restore that swapped in copies would leave them seeing later changes.
+    """
+    container, children = snapshot
+    if isinstance(container, dict):
+        restored = {key: _restore(child) for key, child in children.items()}
+        container.clear()
+        container.update(restored)
+        return container
+    if isinstance(container, list):
+        container[:] = [_restore(child) for child in children]
+        return container
+    return children
+
+
 @pytest.fixture(autouse=True)
 def _restore_router_state() -> Iterator[None]:
     """Restore the in-memory example data that some routes change."""
-    saved = {
-        (module, name): copy.deepcopy(value)
+    saved = [
+        _snapshot(value)
         for module in ROUTER_MODULES
         for name, value in vars(module).items()
         if not name.startswith("_") and isinstance(value, (dict, list))
-    }
+    ]
     yield
-    for (module, name), value in saved.items():
-        current = getattr(module, name)
-        current.clear()
-        current.update(value) if isinstance(current, dict) else current.extend(value)
+    for snapshot in saved:
+        _restore(snapshot)
 
 
 @pytest.fixture(autouse=True)
