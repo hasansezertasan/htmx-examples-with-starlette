@@ -4,7 +4,7 @@
 import pytest
 from starlette.testclient import TestClient
 
-from app.main import app
+from htmx_examples_with_starlette.main import app
 from tests.conftest import HTMX_HEADERS
 
 EMAIL_URL = "/inline-validation/contact/email"
@@ -45,9 +45,7 @@ def test_contact_get_renders_form(client: TestClient) -> None:
 def test_contact_post_renders_form(client: TestClient) -> None:
     """Posting the form renders the same page, even for htmx requests."""
     response = client.post(
-        "/inline-validation/contact/",
-        data={"email": "a@b.co"},
-        headers=HTMX_HEADERS,
+        "/inline-validation/contact/", data={"email": "a@b.co"}, headers=HTMX_HEADERS
     )
     assert response.status_code == 200
     assert "<title>Inline Validation</title>" in response.text
@@ -70,8 +68,7 @@ def test_email_empty(client: TestClient) -> None:
 
 
 @pytest.mark.parametrize(
-    "value",
-    ["plainaddress", "no-at-sign.com", "a@b", "@b.com", "a@.", "a@@b.com", " "],
+    "value", ["plainaddress", "no-at-sign.com", "a@b", "@b.com", "a@.", "a@@b.com", " "]
 )
 def test_email_invalid_format(client: TestClient, value: str) -> None:
     """A malformed email is rejected and echoed back."""

@@ -1,19 +1,14 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 """Tests for the click to edit example."""
 
-import pytest
 from starlette.testclient import TestClient
 
-from app.routers import click_to_edit
+from htmx_examples_with_starlette.routers import click_to_edit
 from tests.conftest import HTMX_HEADERS
 
 CONTACT = "/click-to-edit/contact/0"
 EDIT = "/click-to-edit/contact/0/edit"
-NEW_VALUES = {
-    "first_name": "Jane",
-    "last_name": "Doe",
-    "email": "jane@doe.org",
-}
+NEW_VALUES = {"first_name": "Jane", "last_name": "Doe", "email": "jane@doe.org"}
 
 
 def test_index_redirects_to_first_contact(client: TestClient) -> None:

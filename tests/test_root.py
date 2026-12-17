@@ -4,7 +4,7 @@
 import pytest
 from starlette.testclient import TestClient
 
-from app.main import app
+from htmx_examples_with_starlette.main import app
 from tests.conftest import HTMX_HEADERS
 
 CATALOG_LINKS = [

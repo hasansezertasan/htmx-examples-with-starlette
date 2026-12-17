@@ -7,6 +7,30 @@ update = true
 eol = "lf"
 
   [[fragment.files]]
+  name = "macOS"
+  path = "Global/macOS.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "e5328c061b39eb6a3ab3a4310a2a0a0dfb3b2ec8"
+
+  [[fragment.files]]
+  name = "Windows"
+  path = "Global/Windows.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "84bffec74db3273565f4c9b3e9ffcc216cec1611"
+
+  [[fragment.files]]
+  name = "Linux"
+  path = "Global/Linux.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "bf62b878c1f32bef9cb6ff4d4fe2dbaab65b30f1"
+
+  [[fragment.files]]
+  name = "VisualStudioCode"
+  path = "Global/VisualStudioCode.gitignore"
+  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
+  blob = "12ee62bbb7c5fb3449386f0580fe3ca09a64d173"
+
+  [[fragment.files]]
   name = "Python"
   path = "Python.gitignore"
   commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
@@ -19,35 +43,7 @@ eol = "lf"
   blob = "9ff2f29468b104cb0f4c8b00380413f4c7d71ea3"
 
   [[fragment.files]]
-  name = "Windows"
-  path = "Global/Windows.gitignore"
+  name = "GitHubPages"
+  path = "GitHubPages.gitignore"
   commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
-  blob = "84bffec74db3273565f4c9b3e9ffcc216cec1611"
-
-  [[fragment.files]]
-  name = "macOS"
-  path = "Global/macOS.gitignore"
-  commit = "2dd7806f98e9d52e8568c52afe126c0721f38dcf"
-  blob = "e5328c061b39eb6a3ab3a4310a2a0a0dfb3b2ec8"
-
-[[fragment]]
-path = ".gitattributes"
-source = "gitattributes"
-update = true
-
-  [[fragment.files]]
-  name = "Common"
-  path = "Common.gitattributes"
-  commit = "2c20a14833a5ab196c7fc3effcc72ef4e895f4d4"
-  blob = "e3d22ec082fb07e097dbe8bfc58d182b7983d0a5"
-
-[[fragment]]
-path = ".editorconfig"
-source = "editorconfig"
-update = true
-
-  [[fragment.files]]
-  name = "Generic"
-  path = "Generic.editorconfig"
-  commit = "f64e011b04669db816b8075f3a9d4f3beb58c9d6"
-  blob = "b1b86bb89af2ed0a690f506273637d5e31a62c58"
+  blob = "807c07fc551f854566dda3f395ee4c1b08876e62"

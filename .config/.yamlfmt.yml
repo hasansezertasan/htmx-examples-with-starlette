@@ -1,7 +1,0 @@
----
-formatter:
-  type: basic
-  # yamllint requires the --- document start.
-  include_document_start: true
-  retain_line_breaks_single: true
-  pad_line_comments: 2

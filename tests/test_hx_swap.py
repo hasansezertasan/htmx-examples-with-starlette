@@ -76,7 +76,8 @@ def test_content_uses_random_number(
 ) -> None:
     """The partial renders the number picked by the handler."""
     module = __import__(
-        f"app.routers.{example.name.replace('-', '_')}", fromlist=["random"]
+        f"htmx_examples_with_starlette.routers.{example.name.replace('-', '_')}",
+        fromlist=["random"],
     )
     monkeypatch.setattr(module.random, "randint", lambda _a, _b: 42)
     response = client.get(f"/{example.name}/content")

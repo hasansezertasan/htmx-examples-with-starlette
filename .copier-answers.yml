@@ -1,0 +1,43 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+---
+_commit: v1.17.1
+_src_path: https://github.com/hasansezertasan/copier-pyproject.git
+async_style: none
+author_email: hasansezertasan@gmail.com
+author_family_names: Taşan
+author_full_name: Hasan Sezer Taşan
+author_given_names: Hasan Sezer
+copyright_year: 2024
+github_repo_name: htmx_examples_with_starlette
+github_user: hasansezertasan
+include_all_contributors: false
+include_benchmarks: false
+include_c_extensions: false
+include_cli: false
+include_compiler: false
+include_database: false
+include_dbeaver: false
+include_docs: false
+include_examples: false
+include_freezer: false
+include_gui: false
+include_launcher: false
+include_mcp: false
+include_megalinter: false
+include_postgres: false
+include_profiling: false
+include_pydantic_settings: false
+include_pypi_publish: false
+include_redis: false
+include_repo_ruleset: false
+include_repo_settings: false
+include_smokeshow: false
+include_sonarcloud: false
+include_sourcery: false
+include_tui: false
+include_vpn: false
+include_web: false
+include_worker: false
+package_keywords: htmx, starlette, examples
+preset: library
+short_description: HTMX examples from the official website implemented using Starlette.
