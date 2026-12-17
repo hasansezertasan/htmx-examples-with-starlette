@@ -19,3 +19,8 @@ echo "- Copying Pico CSS"
 mkdir -p "$TARGET/picocss"
 cp "$SOURCE/@picocss/pico/css/pico.classless.min.css" "$TARGET/picocss/pico.classless.min.css"
 cp "$SOURCE/@picocss/pico/LICENSE.md" "$TARGET/picocss/LICENSE.md"
+
+echo "- Copying SweetAlert2"
+mkdir -p "$TARGET/sweetalert2"
+cp "$SOURCE/sweetalert2/dist/sweetalert2.all.min.js" "$TARGET/sweetalert2/sweetalert2.all.min.js"
+cp "$SOURCE/sweetalert2/LICENSE" "$TARGET/sweetalert2/LICENSE"

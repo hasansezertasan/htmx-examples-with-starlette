@@ -141,7 +141,7 @@ prek run --all-files
 
 Requires: vendor
 
-Run the tests. One test fetches the vendored htmx and Pico CSS files.
+Run the tests. Some tests fetch the vendored files.
 
 ```bash
 uv run --group test pytest

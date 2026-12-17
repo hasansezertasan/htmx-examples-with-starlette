@@ -1,6 +1,7 @@
 # Copyright 2024 Hasan Sezer Taşan <hasansezertasan@gmail.com>
 """Tests for the root router and the example catalog it renders."""
 
+import pytest
 from starlette.testclient import TestClient
 
 from app.main import app
@@ -68,6 +69,10 @@ def test_index_loads_static_assets(client: TestClient) -> None:
     assert (
         client.get("/static/vendor/picocss/pico.classless.min.css").status_code == 200
     )
+    assert (
+        client.get("/static/vendor/sweetalert2/sweetalert2.all.min.js").status_code
+        == 200
+    )
 
 
 def test_index_with_htmx_header_returns_full_page(client: TestClient) -> None:
@@ -87,3 +92,15 @@ def test_index_rejects_post(client: TestClient) -> None:
 def test_unknown_path_is_not_found(client: TestClient) -> None:
     """An unknown URL returns 404."""
     assert client.get("/no-such-example").status_code == 404
+
+
+@pytest.mark.parametrize(
+    "page", ["/confirm-javascript/", "/confirm-click-custom/", "/edit-row/"]
+)
+def test_sweetalert_pages_load_the_vendored_copy(client: TestClient, page: str) -> None:
+    """The SweetAlert2 examples load the vendored script, not a CDN."""
+    response = client.get(page)
+    src = "http://testserver/static/vendor/sweetalert2/sweetalert2.all.min.js"
+    assert f'<script src="{src}"></script>' in response.text
+    assert "cdn.jsdelivr.net" not in response.text
+    assert client.get(src).status_code == 200
